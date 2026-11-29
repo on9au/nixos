@@ -40,9 +40,10 @@
   programs.obs-studio.enable = true;
 
   # uxplay advertises itself through Avahi, which refuses to publish by default.
-  services.avahi.publish = {
-    enable = true;
-    userServices = true;
+  services.avahi.settings.publish = {
+    disable-publishing = false;
+    disable-user-service-publishing = false;
+    publish-addresses = true;
   };
 
   # uxplay's fixed ports with -p.
