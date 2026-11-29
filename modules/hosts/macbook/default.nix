@@ -31,6 +31,9 @@
   ];
 
   networking.hostName = "MBP-DYLAN";
+  # Re-setting the Bonjour name on every switch makes mDNSResponder see a conflict and rename
+  # the Mac to MBP-DYLAN-2; leave it to macOS. nh's darwinFlake pins the config instead.
+  networking.localHostName = null;
   nixpkgs.hostPlatform = "aarch64-darwin";
   system.stateVersion = 6;
 
