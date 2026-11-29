@@ -1,0 +1,92 @@
+#!/bin/sh
+# dev [-c] [dir]   from a shell in kitty: this terminal becomes nvim, with a
+#                  shell below it, both in dir (default: here).
+# dev -c           also claude to the right of nvim:
+#                    nvim | claude
+#                    -------------
+#                        zsh
+# dev --pick [-c]  pick a zoxide directory in fuzzel and build it in a new
+#                  kitty. Bound to SUPER + SHIFT (+ CTRL) + Return.
+#
+# Quitting nvim or claude leaves a shell in that window.
+
+set -eu
+
+claude=false
+pick=false
+while [ $# -gt 0 ]; do
+  case $1 in
+  -c) claude=true ;;
+  --pick) pick=true ;;
+  *) break ;;
+  esac
+  shift
+done
+
+if $pick; then
+  dir=$(zoxide query -l | sed "s|^$HOME|~|" | fuzzel --dmenu --prompt 'dev ') || exit 0
+  dir=$(printf '%s' "$dir" | sed "s|^~|$HOME|")
+  flags=$($claude && echo -c || true)
+  exec setsid -f uwsm app -- kitty --directory "$dir" zsh -ic "dev $flags; exec zsh"
+fi
+
+cd "$(realpath "${1:-.}")"
+
+active() {
+  hyprctl activewindow -j | jq -r .address
+}
+
+# A layout tweak that fails shouldn't stop nvim starting.
+dispatch() {
+  hyprctl dispatch "$1" >/dev/null || true
+}
+
+# Opens a kitty here on the preselected side and waits for it to take focus,
+# so the split ratio that follows lands on the new split.
+spawn() {
+  before=$(active)
+  dispatch "hl.dsp.layout(\"preselect $1\")"
+  shift
+  setsid -f uwsm app -- kitty --directory "$PWD" "$@" >/dev/null 2>&1
+  i=0
+  while [ "$(active)" = "$before" ] && [ "$i" -lt 50 ]; do
+    sleep 0.05
+    i=$((i + 1))
+  done
+}
+
+# Focused window's size along axis $1 (0 = width, 1 = height).
+size() {
+  hyprctl activewindow -j | jq ".size[$1]"
+}
+
+# Grows the focused window to about fraction $3 of it plus its neighbour
+# (size $2) along axis $1, in whole steps of resize_step from hypr/binds.lua,
+# so SUPER + CTRL + hjkl can walk it back to an even split.
+grow() {
+  px=$(awk -v self="$(size "$1")" -v other="$2" -v f="$3" 'BEGIN {
+    d = (f * (self + other) - self) / 60
+    printf "%d", (d < 0 ? d - 0.5 : d + 0.5)
+  }')
+  px=$((px * 60))
+  if [ "$1" = 0 ]; then
+    dispatch "hl.dsp.window.resize({ x = $px, y = 0, relative = true })"
+  else
+    dispatch "hl.dsp.window.resize({ x = 0, y = $px, relative = true })"
+  fi
+}
+
+# Preselect, because dwindle would put the shell beside on a wide screen.
+spawn d
+shell=$(size 1)
+dispatch 'hl.dsp.focus({ direction = "up" })'
+grow 1 "$shell" 0.65
+
+if $claude; then
+  spawn r zsh -ic 'claude; exec zsh'
+  side=$(size 0)
+  dispatch 'hl.dsp.focus({ direction = "left" })'
+  grow 0 "$side" 0.6
+fi
+
+nvim

@@ -27,6 +27,10 @@ local directions = {
 --------------------
 
 hl.bind(mod .. " + Return", hl.dsp.exec_cmd(apps.terminal),     { desc = "terminal" })
+-- bin/dev; absolute path because ~/.local/bin is not on PATH here.
+local dev = os.getenv("HOME") .. "/.local/bin/dev --pick"
+hl.bind(mod .. " + SHIFT + Return",        hl.dsp.exec_cmd(dev),           { desc = "dev layout: nvim, shell" })
+hl.bind(mod .. " + SHIFT + CTRL + Return", hl.dsp.exec_cmd(dev .. " -c"), { desc = "dev layout: nvim, claude, shell" })
 hl.bind(mod .. " + E",      hl.dsp.exec_cmd(apps.file_manager), { desc = "file manager" })
 hl.bind(mod .. " + B",      hl.dsp.exec_cmd(apps.browser),      { desc = "browser" })
 
