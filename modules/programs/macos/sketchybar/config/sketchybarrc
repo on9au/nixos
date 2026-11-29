@@ -115,8 +115,9 @@ sketchybar --add item clock right \
   --set memory update_freq=5 icon= icon.color="$PEACH" \
   script="$PLUGIN_DIR/memory.sh" \
   --add item network right \
-  --set network update_freq=5 icon.color="$BLUE" \
+  --set network update_freq=30 icon.color="$BLUE" \
   script="$PLUGIN_DIR/network.sh" \
+  --subscribe network wifi_change system_woke \
   --add item volume right \
   --set volume icon.color="$MAUVE" script="$PLUGIN_DIR/volume.sh" \
   --subscribe volume volume_change \
