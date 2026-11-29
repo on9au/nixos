@@ -89,4 +89,4 @@ if $claude; then
   grow 0 "$side" 0.6
 fi
 
-nvim
+nvim .
