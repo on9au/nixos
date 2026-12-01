@@ -1,4 +1,8 @@
-{pkgs, ...}: {
+{
+  config,
+  pkgs,
+  ...
+}: {
   # nix-style: ignore-order
   imports = [
     # Hardware
@@ -118,6 +122,8 @@
   };
 
   sops.defaultSopsFile = ./secrets.yaml;
+  # An address or suburb for waybar's scripts/weather.sh, at its default path.
+  sops.secrets."weather/location".owner = config.primaryUser;
 
   greeterWallpaper = ./regreet-wallpaper.jpg;
 

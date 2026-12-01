@@ -1,0 +1,144 @@
+#!/usr/bin/env bash
+# custom/weather -- current conditions on the bar, the next twelve hours and
+# three days in the tooltip. Prints one JSON object per run.
+#
+# Location: an address or suburb from the weather/location secret where the
+# host has one (hosts/desktop), geocoded once through Nominatim and cached
+# until the secret changes. Elsewhere, ipinfo.io by IP, so the laptop follows
+# wherever it is. The forecast is Open-Meteo: no key, and steadier than
+# wttr.in, which kept timing out.
+#
+# Every bar (one per monitor) runs this, so a fresh cache is served instead of
+# fetching again, and a stale one stands in while a service is down.
+
+set -u
+
+cache_dir=${XDG_CACHE_HOME:-$HOME/.cache}
+cache=$cache_dir/waybar-weather.json
+place_cache=$cache_dir/waybar-weather-place.json
+max_age=600
+# sops-nix's default path for weather/location.
+secret=/run/secrets/weather/location
+
+# Prints {"lat", "lon", "name"}.
+locate() {
+	if [ -r "$secret" ]; then
+		local query key
+		query=$(<"$secret")
+		key=$(sha256sum <<<"$query" | cut -d' ' -f1)
+		if [ "$(jq -r .key "$place_cache" 2>/dev/null)" != "$key" ]; then
+			local place
+			# Nominatim's usage policy asks for an identifying User-Agent.
+			place=$(curl -sf --max-time 10 --get https://nominatim.openstreetmap.org/search \
+				-A waybar-weather-script \
+				--data-urlencode q="$query" -d format=jsonv2 -d addressdetails=1 -d limit=1 |
+				jq -ce --arg key "$key" '.[0] | {
+					key: $key,
+					lat,
+					lon,
+					name: (.address | .suburb // .town // .city // .village // .municipality)
+				}') || return 1
+			mkdir -p "$cache_dir"
+			printf '%s' "$place" >"$place_cache"
+		fi
+		jq -c '{lat, lon, name}' "$place_cache"
+	else
+		curl -sf --max-time 10 https://ipinfo.io/json |
+			jq -c '{lat: (.loc / ",")[0], lon: (.loc / ",")[1], name: .city}'
+	fi
+}
+
+fetch() {
+	local place
+	place=$(locate) || return 1
+	curl -sf --max-time 10 --get https://api.open-meteo.com/v1/forecast \
+		-d latitude="$(jq -r .lat <<<"$place")" -d longitude="$(jq -r .lon <<<"$place")" \
+		-d timezone=auto \
+		-d current=temperature_2m,apparent_temperature,relative_humidity_2m,weather_code,wind_speed_10m,is_day \
+		-d hourly=temperature_2m,precipitation_probability,weather_code,is_day \
+		-d daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max \
+		-d forecast_hours=13 -d forecast_days=3 |
+		jq -c --argjson place "$place" '. + {city: $place.name}'
+}
+
+if [ "${1:-}" = refresh ]; then
+	rm -f "$cache"
+	pkill -RTMIN+10 waybar
+	exit 0
+fi
+
+stale=false
+if ! [ -s "$cache" ] || [ $(($(date +%s) - $(stat -c %Y "$cache"))) -ge "$max_age" ]; then
+	if data=$(fetch) && jq -e .current <<<"$data" >/dev/null 2>&1; then
+		mkdir -p "$cache_dir"
+		printf '%s' "$data" >"$cache"
+	elif [ -s "$cache" ]; then
+		stale=true
+	else
+		exit 0
+	fi
+fi
+
+# Plane-15 glyphs only (see CONVENTIONS.md), written as escapes so they
+# survive editors that drop private-use characters.
+jq -c \
+	--argjson stale "$stale" \
+	--arg clear_day $'\U000F0599' \
+	--arg clear_night $'\U000F0594' \
+	--arg partly_day $'\U000F0595' \
+	--arg partly_night $'\U000F0F31' \
+	--arg cloudy $'\U000F0590' \
+	--arg fog $'\U000F0591' \
+	--arg rain $'\U000F0597' \
+	--arg pouring $'\U000F0596' \
+	--arg sleet $'\U000F067F' \
+	--arg snow $'\U000F0598' \
+	--arg thunder $'\U000F067E' \
+	'
+	# WMO weather interpretation codes.
+	def icon($day):
+		if . <= 1 then (if $day then $clear_day else $clear_night end)
+		elif . == 2 then (if $day then $partly_day else $partly_night end)
+		elif . == 3 then $cloudy
+		elif . < 50 then $fog
+		elif . == 65 or . == 82 then $pouring
+		elif . == 66 or . == 67 then $sleet
+		elif (. >= 71 and . <= 77) or . == 85 or . == 86 then $snow
+		elif . >= 95 then $thunder
+		else $rain end;
+
+	def describe:
+		{"0": "Clear", "1": "Mainly clear", "2": "Partly cloudy", "3": "Overcast",
+		 "45": "Fog", "48": "Rime fog",
+		 "51": "Light drizzle", "53": "Drizzle", "55": "Heavy drizzle",
+		 "56": "Freezing drizzle", "57": "Freezing drizzle",
+		 "61": "Light rain", "63": "Rain", "65": "Heavy rain",
+		 "66": "Freezing rain", "67": "Freezing rain",
+		 "71": "Light snow", "73": "Snow", "75": "Heavy snow", "77": "Snow grains",
+		 "80": "Showers", "81": "Showers", "82": "Heavy showers",
+		 "85": "Snow showers", "86": "Snow showers",
+		 "95": "Thunderstorm", "96": "Thunderstorm, hail", "99": "Thunderstorm, hail"}[tostring]
+		// "Unknown";
+
+	def deg: round | tostring + "°";
+
+	.current as $c
+	| .hourly as $h
+	| .daily as $d
+	| {
+		text: "\($c.weather_code | icon($c.is_day == 1)) \($c.temperature_2m | deg)",
+		class: (if $stale then ["stale"] else [] end),
+		tooltip: ([
+			"<b>\(.city // "Here" | gsub("&"; "&amp;"))</b>  \($c.weather_code | describe)\(if $stale then "  (stale)" else "" end)",
+			"\($c.temperature_2m | deg)C, feels \($c.apparent_temperature | deg)C · humidity \($c.relative_humidity_2m)% · wind \($c.wind_speed_10m | round) km/h",
+			"",
+			([3, 6, 9, 12][] as $i
+				| "<tt>\($h.time[$i][11:16])</tt>  \($h.weather_code[$i] | icon($h.is_day[$i] == 1))  \($h.temperature_2m[$i] | deg)  \($h.precipitation_probability[$i] // 0)% rain"),
+			"",
+			(range($d.time | length) as $i
+				| "<tt>\(if $i == 0 then "Today" else $d.time[$i] | strptime("%Y-%m-%d") | strftime("%a  ") end)</tt>  \($d.weather_code[$i] | icon(true))  \($d.temperature_2m_min[$i] | deg)–\($d.temperature_2m_max[$i] | deg)  \($d.precipitation_probability_max[$i] // 0)% rain"),
+			"",
+			"left: refresh"
+		] | join("\n"))
+	}
+	' "$cache"

@@ -46,6 +46,7 @@ window#waybar {
 #workspaces button,
 #window,
 #clock,
+#custom-weather,
 #cpu,
 #memory,
 #temperature,
@@ -119,6 +120,14 @@ window#waybar.empty .modules-left #window {
 #clock {
     color: @lavender;
     font-weight: bold;
+}
+
+#custom-weather {
+    color: @sapphire;
+}
+
+#custom-weather.stale {
+    color: @overlay0;
 }
 
 /* ---- Right side ---- */

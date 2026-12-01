@@ -61,6 +61,7 @@ recipient is `&desktop-dylan`.
 | `backup/restic_repository`, `backup/restic_password` | restic; the password also lives in Bitwarden |
 | `backup/aws_access_key_id`, `backup/aws_secret_access_key` | R2, a token scoped to this host's bucket |
 | `backup/healthcheck_url` | backup check on healthchecks.io |
+| `weather/location` | waybar's weather: an address or suburb, geocoded by Nominatim |
 
 ## Backups
 

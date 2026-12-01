@@ -15,7 +15,8 @@
     "hyprland/window"
   ],
   "modules-center": [
-    "clock"
+    "clock",
+    "custom/weather"
   ],
   // One bar for both machines. The four laptop modules -- backlight, battery,
   // power-profiles-daemon and idle_inhibitor -- are listed unconditionally:
@@ -88,6 +89,15 @@
       "on-scroll-up": "shift_up",
       "on-scroll-down": "shift_down"
     }
+  },
+  // See scripts/weather.sh. Hidden until the first fetch succeeds.
+  "custom/weather": {
+    "format": "{}",
+    "return-type": "json",
+    "exec": "$HOME/.config/waybar/scripts/weather.sh",
+    "interval": 600,
+    "signal": 10,
+    "on-click": "$HOME/.config/waybar/scripts/weather.sh refresh"
   },
   "cpu": {
     "format": " {usage}%",
