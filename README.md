@@ -9,13 +9,12 @@ that history — including the old GlazeWM config, `git log -- dot_glzr`).
 | machine (flake output) | OS | host module | window manager |
 | --- | --- | --- | --- |
 | `DESKTOP-DYLAN` | NixOS | [`modules/hosts/desktop`](modules/hosts/desktop) | Hyprland |
-| `LAPTOP-ON9AU` | NixOS | [`modules/hosts/laptop`](modules/hosts/laptop) | Hyprland |
 | `MBP-DYLAN` | macOS + nix-darwin | [`modules/hosts/macbook`](modules/hosts/macbook) | AeroSpace |
 | `G3JC7G4` | NixOS-WSL, on the laptop's Windows | [`modules/hosts/wsl`](modules/hosts/wsl) | none — shell only |
 | `jia-opena0` | NixOS | [`modules/hosts/homelab`](modules/hosts/homelab) | none — headless |
 | `proxy-jia-opena0` | NixOS, Vultr VPS | [`modules/hosts/proxy`](modules/hosts/proxy) | none — headless |
 
-The laptop, homelab and proxy outputs only exist while their `hardware.nix`
+The homelab and proxy outputs only exist while their `hardware.nix`
 does (a `builtins.pathExists` guard in `flake.nix`), so a reinstall writes it
 before the first build.
 
@@ -50,7 +49,6 @@ Clone to `~/nixos` first. On a NixOS host nh isn't installed yet, so the first
 switch is `sudo nixos-rebuild switch --flake ~/nixos#<host>`. The rest have their own
 steps: [Mac](modules/hosts/macbook/README.md#bring-up),
 [WSL](modules/hosts/wsl/README.md),
-[laptop](modules/hosts/laptop/install.md),
 [homelab](modules/hosts/homelab/README.md#reinstall),
 [proxy](modules/hosts/proxy/README.md#install-nixos-anywhere-and-disko).
 
@@ -134,9 +132,6 @@ procedures and overviews:
 | --- | --- |
 | Conventions: layout, style, doc rules, temporary workarounds, checking a change | [`CONVENTIONS.md`](CONVENTIONS.md) |
 | Desktop: hardware, disk and Windows dual-boot, resizing, secrets, backups | [`hosts/desktop`](modules/hosts/desktop/README.md) |
-| Laptop: hardware | [`hosts/laptop`](modules/hosts/laptop/README.md) |
-| Laptop: the EndeavourOS → NixOS install, BitLocker, Secure Boot | [`hosts/laptop/install.md`](modules/hosts/laptop/install.md) |
-| Laptop: whole-machine NVMe freezes | [`hosts/laptop/nvme-vmd-stalls.md`](modules/hosts/laptop/nvme-vmd-stalls.md) |
 | MacBook: bring-up, keyboard, the bar, SSH | [`hosts/macbook`](modules/hosts/macbook/README.md) |
 | Karabiner's rules | [`programs/macos/karabiner`](modules/programs/macos/karabiner/config/README.md) |
 | WSL | [`hosts/wsl`](modules/hosts/wsl/README.md) |

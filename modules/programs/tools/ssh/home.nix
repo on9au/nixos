@@ -26,12 +26,6 @@
         User = "opena0";
       };
 
-      laptop = {
-        HostName = "laptop-on9au.tailc7b8fd.ts.net";
-        Port = 7456;
-        User = "djpro";
-      };
-
       mbp = {
         HostName = "mbp-dylan.tailc7b8fd.ts.net";
         Port = 7456;

@@ -1,6 +1,6 @@
 # G3JC7G4 (WSL)
 
-NixOS-WSL on the [laptop](../laptop/README.md)'s Windows install. Only the
+NixOS-WSL on the laptop's Windows install. Only the
 shell half lands: zsh, tmux, nvim and the development toolchain. The desktop
 here *is* Windows, so there is no compositor and no gnome-keyring, and the
 neovim image modules are left out because the terminal is on the Windows side.

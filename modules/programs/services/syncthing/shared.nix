@@ -1,5 +1,5 @@
 # What every Syncthing device in this repo agrees on. Read by home.nix (desktop,
-# laptop, Mac) and programs/server/syncthing.nix (jia).
+# Mac) and programs/server/syncthing.nix (jia).
 #
 # Device IDs aren't secret: global discovery and relays are off, so devices
 # only find each other by Tailscale name or on the LAN, and a connection still
@@ -11,12 +11,11 @@
   devices = {
     DESKTOP-DYLAN = "P6LPAYV-7O3C5G6-GKO2KR3-ADUIW73-ZEG4WU7-RHT4RKI-ZPH7JPA-6BT3OAA";
     jia-opena0 = "AHJ7HAM-LHYYFTU-3FVFJEK-7SFRZRR-TS6CQFR-M7FBDBS-LVYBNWD-TXL3JQC";
-    LAPTOP-ON9AU = null;
     MBP-DYLAN = "6QM6RNS-VAAUGR7-2RSERXG-DDQGL5A-U25FHT5-YNQ6HA2-3XSEJ77-662OZQU";
     oneplus-cph2653 = "GEU4R4Y-XRZXBRG-2UUOJDK-PI7SGBQ-YWM6CVT-3PIMEUU-QECDH7Q-3OQJYQ2";
   };
 
-  computers = ["DESKTOP-DYLAN" "jia-opena0" "LAPTOP-ON9AU" "MBP-DYLAN"];
+  computers = ["DESKTOP-DYLAN" "jia-opena0" "MBP-DYLAN"];
 
   # dir is the directory under ~ on personal devices; darwinDir where macOS
   # names it differently.

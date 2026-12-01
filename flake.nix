@@ -86,20 +86,6 @@
           ];
         };
       }
-      # Appears once the install's hardware.nix is committed.
-      // nixpkgs.lib.optionalAttrs (builtins.pathExists ./modules/hosts/laptop/hardware.nix) {
-        LAPTOP-ON9AU = nixpkgs.lib.nixosSystem {
-          specialArgs = specialArgs;
-
-          # nix-style: ignore-order
-          modules = [
-            ./modules/hosts/laptop
-
-            inputs.home-manager.nixosModules.home-manager
-            inputs.lanzaboote.nixosModules.lanzaboote
-          ];
-        };
-      }
       // nixpkgs.lib.optionalAttrs (builtins.pathExists ./modules/hosts/homelab/hardware.nix) {
         jia-opena0 = nixpkgs.lib.nixosSystem {
           specialArgs = specialArgs;
