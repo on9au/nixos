@@ -75,8 +75,8 @@ hl.config({
     },
 })
 
--- Animation curves. Hyprland's shipped defaults, except that workspaces slide
--- like macOS Spaces rather than fade.
+-- Animation curves. Hyprland's shipped defaults, except that workspaces move
+-- on Apple's snappy spring.
 -- See https://wiki.hypr.land/Configuring/Animations/
 hl.curve("easeOutQuint",   { type = "bezier", points = { { 0.23, 1 },    { 0.32, 1 } } })
 hl.curve("easeInOutCubic", { type = "bezier", points = { { 0.65, 0.05 }, { 0.36, 1 } } })
@@ -85,6 +85,11 @@ hl.curve("almostLinear",   { type = "bezier", points = { { 0.5, 0.5 },   { 0.75,
 hl.curve("quick",          { type = "bezier", points = { { 0.15, 0 },    { 0.1, 1 } } })
 
 hl.curve("easy", { type = "spring", mass = 1, stiffness = 238.1191, dampening = 24.21279333 })
+
+-- SwiftUI's .snappy(duration: 0.3) (response 0.3s, bounce 0.15, so damping
+-- ratio 0.85): stiffness = (2π / response)², dampening = 4π · ratio / response.
+-- waybar/config/style.css approximates the same spring with a cubic-bezier.
+hl.curve("snappy", { type = "spring", mass = 1, stiffness = 438.6491, dampening = 35.6047 })
 
 hl.animation({ leaf = "global",        enabled = true, speed = 10,   bezier = "default" })
 hl.animation({ leaf = "border",        enabled = true, speed = 5.39, bezier = "easeOutQuint" })
@@ -99,5 +104,8 @@ hl.animation({ leaf = "layersIn",      enabled = true, speed = 4,    bezier = "e
 hl.animation({ leaf = "layersOut",     enabled = true, speed = 1.5,  bezier = "linear",       style = "fade" })
 hl.animation({ leaf = "fadeLayersIn",  enabled = true, speed = 1.79, bezier = "almostLinear" })
 hl.animation({ leaf = "fadeLayersOut", enabled = true, speed = 1.39, bezier = "almostLinear" })
-hl.animation({ leaf = "workspaces",    enabled = true, speed = 3,    bezier = "easeOutQuint", style = "slide" })
+-- slidefade, not slide: a switch made mid-animation restarts the incoming
+-- workspace from its start offset, and with slide that is a full screen away,
+-- so cancelling one jumps. Here it is 20% away and transparent.
+hl.animation({ leaf = "workspaces",    enabled = true, speed = 3,    spring = "snappy",       style = "slidefade 20%" })
 hl.animation({ leaf = "zoomFactor",    enabled = true, speed = 7,    bezier = "quick" })

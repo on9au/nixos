@@ -1,44 +1,75 @@
-// Waybar -- status bar. Appears on every monitor.
+// Waybar -- status bar, laid out like the macOS menu bar as three floating
+// capsules. Appears on every monitor.
 // Reload after editing:  pkill -SIGUSR2 waybar
 // Module reference:      https://github.com/Alexays/Waybar/wiki/Configuration
 {
   "layer": "top",
   "position": "top",
+  // 34 is the least that holds the capsule's border and inset items.
   "height": 34,
-  "spacing": 4,
-  "margin-top": 6,
+  // Hyprland's gaps_out, so the bar sits as far from the screen edges, and
+  // from the windows below, as the windows do from each other's edges.
+  "margin-top": 12,
   "margin-left": 12,
   "margin-right": 12,
+  "spacing": 0,
   "modules-left": [
-    "hyprland/workspaces",
+    "custom/menu",
     "hyprland/submap",
     "hyprland/window"
   ],
+  // Centred so the switcher never moves when the window title changes length.
   "modules-center": [
-    "clock",
-    "custom/weather"
+    "hyprland/workspaces"
   ],
-  // One bar for both machines. The four laptop modules -- backlight, battery,
-  // power-profiles-daemon and idle_inhibitor -- are listed unconditionally:
-  // waybar hides a module whose hardware it cannot find, so on the desktop the
-  // backlight and battery simply do not draw rather than showing zeros.
+  // macOS order: app extras first, then system status, the clock last.
+  // style.css spaces them as groups: tray | input, caffeine, nolock |
+  // stats, phone, weather, privacy | power, network, volume, bell | clock.
   "modules-right": [
     "tray",
     "custom/fcitx5",
     "idle_inhibitor",
     "custom/nolock",
-    "cpu",
-    "memory",
-    "temperature",
-    "backlight",
-    "pulseaudio",
-    "network",
+    "group/stats",
     "custom/kdeconnect",
-    "power-profiles-daemon",
-    "battery",
+    "custom/weather",
     "custom/privacy",
-    "custom/notification"
+    "power-profiles-daemon",
+    "network",
+    "pulseaudio",
+    "custom/notification",
+    "clock"
   ],
+  // The Apple menu's place and job: lock, sleep, restart, shut down.
+  "custom/menu": {
+    "format": "󱄅",
+    "tooltip": false,
+    "on-click": "$HOME/.local/bin/powermenu"
+  },
+  // CPU stays visible; hovering it slides out memory, GPU and temperature.
+  "group/stats": {
+    "orientation": "inherit",
+    "drawer": {
+      "transition-duration": 200,
+      "children-class": "stats-child",
+      // Opens leftwards, since it sits on the right of the bar.
+      "transition-left-to-right": false
+    },
+    "modules": [
+      "cpu",
+      "memory",
+      "custom/gpu",
+      "temperature"
+    ]
+  },
+  // See scripts/gpu.sh; VRAM is in the tooltip.
+  "custom/gpu": {
+    "format": "󰢮 {}%",
+    "return-type": "json",
+    "exec": "$HOME/.config/waybar/scripts/gpu.sh",
+    "interval": 2,
+    "on-click": "kitty -e btop"
+  },
   // All ten always show because rules.lua marks them persistent.
   //
   // Clicking a number needs waybar git HEAD (../home.nix), not the 0.15.0 release: release
@@ -60,7 +91,7 @@
   },
   "hyprland/window": {
     "format": "{title}",
-    "max-length": 70,
+    "max-length": 60,
     "separate-outputs": true,
     "rewrite": {
       "(.*) — Mozilla Firefox": "$1",
@@ -71,19 +102,21 @@
   },
   "clock": {
     "format": "{:%a %d %b  %H:%M}",
-    "format-alt": "{:%Y-%m-%d %H:%M:%S}",
     "interval": 1,
     "tooltip-format": "<tt><small>{calendar}</small></tt>",
     "calendar": {
       "mode": "month",
       "on-scroll": 1,
       "format": {
-        "months": "<span color='#f9e2af'><b>{}</b></span>",
+        "months": "<span color='#cdd6f4'><b>{}</b></span>",
         "days": "<span color='#cdd6f4'>{}</span>",
-        "weekdays": "<span color='#89b4fa'><b>{}</b></span>",
+        "weekdays": "<span color='#a6adc8'>{}</span>",
+        // Red for today, as Calendar marks it.
         "today": "<span color='#f38ba8'><b>{}</b></span>"
       }
     },
+    // As on macOS, the date and time open Notification Center.
+    "on-click": "swaync-client -t -sw",
     "actions": {
       "on-click-right": "mode",
       "on-scroll-up": "shift_up",
@@ -103,12 +136,12 @@
     "on-click": "$HOME/.config/waybar/scripts/weather.sh refresh"
   },
   "cpu": {
-    "format": " {usage}%",
+    "format": "󰻠 {usage}%",
     "interval": 2,
     "on-click": "kitty -e btop"
   },
   "memory": {
-    "format": " {percentage}%",
+    "format": "󰍛 {percentage}%",
     "interval": 5,
     "tooltip-format": "{used:0.1f}G / {total:0.1f}G",
     "on-click": "kitty -e btop"
@@ -131,9 +164,11 @@
     ],
     "interval": 5
   },
+  // Icon only, like the menu bar's sound extra; the level is in the tooltip.
   "pulseaudio": {
-    "format": "{icon} {volume}%",
-    "format-muted": "󰝟 muted",
+    "format": "{icon}",
+    "format-muted": "󰝟",
+    "tooltip-format": "{desc}\n{volume}%",
     "format-icons": {
       "headphone": "󰋋",
       "headset": "󰋎",
@@ -150,13 +185,23 @@
   // No "interface" set on purpose: the desktop has ethernet, wifi and
   // tailscale, the laptop has wlan0 and tailscale, and waybar picks
   // whichever is actually carrying traffic. Pinning one would be wrong on both.
+  // Icon only; bandwidth and addresses are in the tooltip.
   "network": {
-    "format-ethernet": "󰈀 {bandwidthDownBits}",
-    "format-wifi": "󰖩  {signalStrength}%",
-    "format-linked": "󰈀 no IP",
-    "format-disconnected": "󰖪 offline",
-    "tooltip-format": "{ifname}  {ipaddr}/{cidr}",
-    "tooltip-format-wifi": "{essid} ({signalStrength}%)\n{ifname}  {ipaddr}",
+    "format-ethernet": "󰈀",
+    "format-wifi": "{icon}",
+    "format-linked": "󰈀",
+    "format-disconnected": "󰖪",
+    "format-icons": [
+      "󰤯",
+      "󰤟",
+      "󰤢",
+      "󰤥",
+      "󰤨"
+    ],
+    "tooltip-format": "{ifname}  {ipaddr}/{cidr}\n↓ {bandwidthDownBits}  ↑ {bandwidthUpBits}",
+    "tooltip-format-wifi": "{essid} ({signalStrength}%)\n{ifname}  {ipaddr}\n↓ {bandwidthDownBits}  ↑ {bandwidthUpBits}",
+    "tooltip-format-linked": "{ifname}: no IP address",
+    "tooltip-format-disconnected": "Offline",
     "interval": 5,
     "on-click": "kitty -e nmtui"
   },
@@ -193,50 +238,6 @@
     "on-click": "kdeconnect-app",
     "on-click-middle": "$HOME/.config/waybar/scripts/kdeconnect.sh clipboard",
     "on-click-right": "phone-mirror"
-  },
-  // "device" is not optional here. The laptop has TWO entries in
-  // /sys/class/backlight -- intel_backlight (the panel) and nvidia_0 (the
-  // discrete GPU, which has no display wired to it). Left unset, waybar takes
-  // the first one it finds, which is nvidia_0: the module then shows a
-  // percentage that never matches the screen and scrolling it does nothing.
-  // Same trap as the brightnessctl calls in the laptop's hypr binds.
-  "backlight": {
-    "device": "intel_backlight",
-    "format": "{icon} {percent}%",
-    "format-icons": [
-      "󰃞",
-      "󰃟",
-      "󰃠"
-    ],
-    "scroll-step": 5,
-    "tooltip-format": "backlight {percent}%"
-  },
-  // states drive the CSS classes (#battery.warning, #battery.critical) in
-  // style.css; the numbers are capacity percentages.
-  "battery": {
-    "bat": "BAT0",
-    "adapter": "AC",
-    "states": {
-      "warning": 30,
-      "critical": 15
-    },
-    "format": "{icon} {capacity}%",
-    "format-charging": "󰂄 {capacity}%",
-    "format-plugged": "󰚥 {capacity}%",
-    "format-icons": [
-      "󰂎",
-      "󰁺",
-      "󰁻",
-      "󰁼",
-      "󰁽",
-      "󰁾",
-      "󰁿",
-      "󰂀",
-      "󰂁",
-      "󰂂",
-      "󰁹"
-    ],
-    "tooltip-format": "{capacity}%  {timeTo}\n{power:0.1f}W"
   },
   // power-profiles-daemon is enabled as a system service; this module talks to
   // it over D-Bus. Click to cycle performance / balanced / power-saver.
@@ -298,8 +299,8 @@
     "interval": 2
   },
   "tray": {
-    "icon-size": 18,
-    "spacing": 10,
+    "icon-size": 16,
+    "spacing": 0,
     // fcitx5's language icon. custom/fcitx5 sits immediately right of the
     // tray and says the same thing in two characters, so the tray item is
     // pure duplication.
@@ -324,22 +325,25 @@
   "custom/fcitx5": {
     "exec": "$HOME/.config/waybar/scripts/fcitx5-layout.sh",
     "restart-interval": 2,
-    "format": "  {}",
+    "format": "{}",
     "tooltip": false,
     "on-click": "fcitx5-remote -t"
   },
+  // Notification Center itself opens from the clock. This only shows when
+  // there is something to say: unread notifications, or Do Not Disturb's
+  // moon. An empty icon hides the module.
   "custom/notification": {
     "tooltip": false,
     "format": "{icon}",
     "format-icons": {
       "notification": "󰂚",
-      "none": "󰂜",
-      "dnd-notification": "󰂛",
-      "dnd-none": "󰂛",
+      "none": "",
+      "dnd-notification": "󰽥",
+      "dnd-none": "󰽥",
       "inhibited-notification": "󰂚",
-      "inhibited-none": "󰂜",
-      "dnd-inhibited-notification": "󰂛",
-      "dnd-inhibited-none": "󰂛"
+      "inhibited-none": "",
+      "dnd-inhibited-notification": "󰽥",
+      "dnd-inhibited-none": "󰽥"
     },
     "return-type": "json",
     "exec-if": "which swaync-client",
