@@ -7,12 +7,13 @@ hl.config({
         gaps_in  = 5,
         gaps_out = 12,
 
-        border_size = 2,
+        -- A hairline, like the edge macOS draws on dark windows. Focus is
+        -- carried by the border's brightness and the deeper shadow below.
+        border_size = 1,
 
         col = {
-            -- Mauve -> blue gradient on the focused window.
-            active_border   = { colors = { c.rgba("mauve", "ee"), c.rgba("blue", "ee") }, angle = 45 },
-            inactive_border = c.rgba("surface0", "aa"),
+            active_border   = c.rgba("text", "4d"),
+            inactive_border = c.rgba("text", "14"),
         },
 
         -- Drag window edges *and* the gap between them to resize.
@@ -26,24 +27,31 @@ hl.config({
     },
 
     decoration = {
-        rounding       = 10,
-        rounding_power = 2,
+        -- Above 2 the corner becomes a squircle, Apple's continuous corner.
+        rounding       = 14,
+        rounding_power = 4,
 
+        -- Windows are content: translucency belongs to the bar, launcher and
+        -- notifications floating above them, not here.
         active_opacity   = 1.0,
-        inactive_opacity = 0.95,
+        inactive_opacity = 1.0,
 
+        -- The key window casts the larger shadow, as on macOS.
         shadow = {
-            enabled      = true,
-            range        = 12,
-            render_power = 3,
-            color        = c.rgba("crust", "aa"),
+            enabled        = true,
+            range          = 28,
+            render_power   = 3,
+            color          = c.rgba("crust", "73"),
+            color_inactive = c.rgba("crust", "38"),
         },
 
+        -- Heavier than before so the bar, launcher and notifications read
+        -- as frosted glass; vibrancy keeps colours behind them lively.
         blur = {
             enabled           = true,
-            size              = 6,
-            passes            = 2,
-            vibrancy          = 0.1696,
+            size              = 8,
+            passes            = 3,
+            vibrancy          = 0.2,
             new_optimizations = true,
         },
     },
@@ -67,8 +75,8 @@ hl.config({
     },
 })
 
--- Animation curves. These are Hyprland's shipped defaults, kept verbatim so
--- there is a known-good baseline to tweak from.
+-- Animation curves. Hyprland's shipped defaults, except that workspaces slide
+-- like macOS Spaces rather than fade.
 -- See https://wiki.hypr.land/Configuring/Animations/
 hl.curve("easeOutQuint",   { type = "bezier", points = { { 0.23, 1 },    { 0.32, 1 } } })
 hl.curve("easeInOutCubic", { type = "bezier", points = { { 0.65, 0.05 }, { 0.36, 1 } } })
@@ -91,7 +99,5 @@ hl.animation({ leaf = "layersIn",      enabled = true, speed = 4,    bezier = "e
 hl.animation({ leaf = "layersOut",     enabled = true, speed = 1.5,  bezier = "linear",       style = "fade" })
 hl.animation({ leaf = "fadeLayersIn",  enabled = true, speed = 1.79, bezier = "almostLinear" })
 hl.animation({ leaf = "fadeLayersOut", enabled = true, speed = 1.39, bezier = "almostLinear" })
-hl.animation({ leaf = "workspaces",    enabled = true, speed = 1.94, bezier = "almostLinear", style = "fade" })
-hl.animation({ leaf = "workspacesIn",  enabled = true, speed = 1.21, bezier = "almostLinear", style = "fade" })
-hl.animation({ leaf = "workspacesOut", enabled = true, speed = 1.94, bezier = "almostLinear", style = "fade" })
+hl.animation({ leaf = "workspaces",    enabled = true, speed = 3,    bezier = "easeOutQuint", style = "slide" })
 hl.animation({ leaf = "zoomFactor",    enabled = true, speed = 7,    bezier = "quick" })
