@@ -61,21 +61,30 @@ fetch() {
 		jq -c --argjson place "$place" '. + {city: $place.name}'
 }
 
+# Written to a temp file and renamed: one run per bar can be reading the
+# cache while another replaces it, and a half-written or missing cache prints
+# nothing, which hides the module.
+update() {
+	local data
+	data=$(fetch) && jq -e .current <<<"$data" >/dev/null 2>&1 || return 1
+	mkdir -p "$cache_dir"
+	printf '%s' "$data" >"$cache.$$"
+	mv "$cache.$$" "$cache"
+}
+
+# Fetch, then have the bars redraw from the new cache. A failed fetch keeps
+# the old one rather than blanking the module.
 if [ "${1:-}" = refresh ]; then
-	rm -f "$cache"
+	update
 	pkill -RTMIN+10 waybar
 	exit 0
 fi
 
 stale=false
 if ! [ -s "$cache" ] || [ $(($(date +%s) - $(stat -c %Y "$cache"))) -ge "$max_age" ]; then
-	if data=$(fetch) && jq -e .current <<<"$data" >/dev/null 2>&1; then
-		mkdir -p "$cache_dir"
-		printf '%s' "$data" >"$cache"
-	elif [ -s "$cache" ]; then
+	if ! update; then
+		[ -s "$cache" ] || exit 0
 		stale=true
-	else
-		exit 0
 	fi
 fi
 
@@ -126,7 +135,9 @@ jq -c \
 	| .hourly as $h
 	| .daily as $d
 	| {
-		text: "\($c.weather_code | icon($c.is_day == 1)) \($c.temperature_2m | deg)",
+		# The icon hangs below the baseline and crowds the number; rise sits it
+		# on the baseline, letter_spacing makes the gap a word space.
+		text: "<span rise=\"1024\" letter_spacing=\"2560\">\($c.weather_code | icon($c.is_day == 1)) </span>\($c.temperature_2m | deg)",
 		class: (if $stale then ["stale"] else [] end),
 		tooltip: ([
 			"<b>\(.city // "Here" | gsub("&"; "&amp;"))</b>  \($c.weather_code | describe)\(if $stale then "  (stale)" else "" end)",

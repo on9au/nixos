@@ -124,6 +124,10 @@ window#waybar.empty .modules-left #window {
 
 #custom-weather {
     color: @sapphire;
+    /* Measured: the gap after the clock matches the clock's own double space,
+     * and the right edge matches the left. */
+    padding-left: 3px;
+    padding-right: 8px;
 }
 
 #custom-weather.stale {

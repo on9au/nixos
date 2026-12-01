@@ -97,6 +97,9 @@
     "exec": "$HOME/.config/waybar/scripts/weather.sh",
     "interval": 600,
     "signal": 10,
+    // The refresh signals the bars once it has fetched; a run on the click
+    // itself would only race it.
+    "exec-on-event": false,
     "on-click": "$HOME/.config/waybar/scripts/weather.sh refresh"
   },
   "cpu": {
