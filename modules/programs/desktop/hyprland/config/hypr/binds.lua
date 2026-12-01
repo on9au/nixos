@@ -40,7 +40,7 @@ hl.bind("ALT + space", hl.dsp.exec_cmd(apps.launcher), { desc = "app launcher" }
 
 -- Clipboard history: cliphist stores every copy, fuzzel picks one.
 hl.bind(mod .. " + SHIFT + V",
-    hl.dsp.exec_cmd([[sh -c 'cliphist list | fuzzel --dmenu | cliphist decode | wl-copy']]),
+    hl.dsp.exec_cmd([[sh -c 'cliphist list | fuzzel --dmenu --placeholder "Search Clipboard" | cliphist decode | wl-copy']]),
     { desc = "clipboard history" })
 
 -- Emoji picker: bemoji, drawn with fuzzel, copies and types the pick.

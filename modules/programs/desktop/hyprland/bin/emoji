@@ -15,7 +15,7 @@ set -eu
 # No --lines or --width: the picker inherits fuzzel.ini, so it comes up the
 # same size and colours as the launcher, and stays that way if that file
 # changes. Escape leaves fuzzel with exit 1 and bemoji copies nothing.
-BEMOJI_PICKER_CMD="fuzzel --dmenu --prompt='😀  '"
+BEMOJI_PICKER_CMD="fuzzel --dmenu --prompt='😀  ' --placeholder='Search Emoji'"
 export BEMOJI_PICKER_CMD
 
 # Inside the picker, fuzzel's own custom-1 / custom-2 binds (Alt+1 and Alt+2 by

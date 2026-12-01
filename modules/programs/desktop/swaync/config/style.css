@@ -1,213 +1,236 @@
-/* swaync -- Catppuccin Mocha.
- * "ignore-gtk-theme": true in config.json means this file fully owns the look,
- * so the GTK theme does not bleed through. */
+/* swaync -- styled after macOS Notification Center, in the same dark values
+ * as waybar/config/style.css. "ignore-gtk-theme": true in config.json means
+ * this file fully owns the look, so the GTK theme does not bleed through. */
 
-@define-color base     #1e1e2e;
-@define-color mantle   #181825;
-@define-color crust    #11111b;
-@define-color surface0 #313244;
-@define-color surface1 #45475a;
-@define-color surface2 #585b70;
-@define-color text     #cdd6f4;
-@define-color subtext0 #a6adc8;
-@define-color overlay0 #6c7086;
-@define-color blue     #89b4fa;
-@define-color lavender #b4befe;
-@define-color green    #a6e3a1;
-@define-color yellow   #f9e2af;
-@define-color red      #f38ba8;
-@define-color mauve    #cba6f7;
+/* Banners and the panel are the floating glass (Hyprland blurs both layers,
+ * rules.lua). Cards inside the panel are a plain fill, not glass on glass. */
+@define-color glass     alpha(#1e1e20, 0.82);
+@define-color card      alpha(white, 0.07);
+@define-color card-hover alpha(white, 0.11);
+@define-color button    alpha(white, 0.14);
+@define-color button-hover alpha(white, 0.24);
+@define-color hairline  alpha(white, 0.12);
+@define-color label     alpha(white, 0.92);
+@define-color body      alpha(white, 0.78);
+@define-color secondary alpha(white, 0.62);
+@define-color accent    #7e50cf;
+@define-color focus     #cba6f7;
+@define-color red       #ff453a;
 
 * {
-    font-family: "Fira Code Nerd Font", monospace;
+    font-family: "SF Pro Text", "FiraCode Nerd Font Propo";
     font-size: 13px;
 }
 
-/* ---- Toasts ---- */
+/* ---- Banners ---- */
 
 .notification-row {
     outline: none;
     background: transparent;
 }
 
+/* Keyboard focus (keyboard-shortcuts in config.json) needs a visible ring. */
+.notification-row:focus .notification {
+    box-shadow: inset 0 0 0 2px @focus;
+}
+
 .notification {
-    border-radius: 12px;
-    margin: 6px 12px;
+    border-radius: 18px;
+    margin: 6px 8px;
     padding: 0;
-    background-color: alpha(@base, 0.96);
-    border: 1px solid @surface0;
+    background-color: @glass;
+    border: 1px solid @hairline;
+    box-shadow: 0 4px 12px alpha(black, 0.30);
+}
+
+.notification-default-action {
+    border-radius: 18px;
+}
+
+.notification-default-action:hover {
+    background-color: alpha(white, 0.04);
 }
 
 .notification-content {
-    padding: 10px;
+    padding: 12px 14px;
     background: transparent;
-    color: @text;
+    color: @label;
 }
 
 .summary {
-    font-weight: bold;
-    color: @text;
+    font-weight: 600;
+    color: @label;
 }
 
 .time {
-    color: @overlay0;
+    color: @secondary;
     font-size: 11px;
 }
 
 .body {
-    color: @subtext0;
+    color: @body;
 }
 
+/* Critical ones also never time out (timeout-critical in config.json), so
+ * the red edge is not their only difference. */
 .notification.critical {
-    border: 1px solid @red;
+    border: 1px solid alpha(@red, 0.8);
 }
 
 .notification.low {
-    border: 1px solid @surface0;
+    border: 1px solid @hairline;
 }
 
-/* Close button on each toast. */
+/* The round dismiss button macOS uses. Neutral, not red: dismissing a banner
+ * is routine, not destructive. */
 .close-button {
-    background: transparent;
-    color: @overlay0;
-    border-radius: 8px;
-    margin: 6px;
-    padding: 2px 6px;
+    background-color: @button;
+    color: @label;
+    border-radius: 999px;
+    min-width: 20px;
+    min-height: 20px;
+    margin: 8px;
+    padding: 0;
 }
 
 .close-button:hover {
-    background-color: @red;
-    color: @crust;
+    background-color: @button-hover;
 }
 
 .notification-action {
-    background-color: @surface0;
-    color: @text;
+    background-color: @card;
+    color: @label;
     border: none;
     border-radius: 8px;
     margin: 4px;
-    padding: 4px 8px;
+    padding: 6px 10px;
+    font-weight: 500;
 }
 
 .notification-action:hover {
-    background-color: @mauve;
-    color: @crust;
+    background-color: @card-hover;
 }
 
-/* ---- Control centre ---- */
+/* ---- Notification Center ---- */
 
 .control-center {
-    background-color: alpha(@base, 0.96);
-    border: 1px solid @surface0;
-    border-radius: 16px;
-    padding: 12px;
-    color: @text;
+    background-color: @glass;
+    border: 1px solid @hairline;
+    border-radius: 22px;
+    padding: 10px;
+    color: @label;
 }
 
 .control-center .notification {
-    margin: 6px 0;
+    margin: 4px 0;
+    border-radius: 16px;
+    background-color: @card;
+    border: none;
+    box-shadow: none;
+}
+
+.control-center .notification-default-action {
+    border-radius: 16px;
+}
+
+.notification-group-headers,
+.notification-group-header {
+    color: @secondary;
+    font-weight: 600;
+}
+
+.notification-group-collapse-button,
+.notification-group-close-all-button {
+    background-color: @button;
+    color: @label;
+    border-radius: 999px;
+    border: none;
+}
+
+.notification-group-collapse-button:hover,
+.notification-group-close-all-button:hover {
+    background-color: @button-hover;
 }
 
 .widget-title {
-    color: @text;
+    color: @label;
     font-size: 15px;
-    font-weight: bold;
-    margin: 4px 4px 10px 4px;
+    font-weight: 600;
+    margin: 4px 6px 8px 6px;
 }
 
 .widget-title > button {
-    background-color: @surface0;
-    color: @text;
+    background-color: @button;
+    color: @label;
     border: none;
-    border-radius: 8px;
+    border-radius: 999px;
     padding: 4px 12px;
     font-size: 12px;
+    font-weight: 500;
 }
 
 .widget-title > button:hover {
-    background-color: @red;
-    color: @crust;
+    background-color: @button-hover;
 }
 
-/* Do-not-disturb toggle. */
 .widget-dnd {
-    color: @text;
-    margin: 4px;
-    font-size: 13px;
+    background-color: @card;
+    border-radius: 14px;
+    padding: 8px 10px;
+    margin: 4px 0 8px 0;
+    color: @label;
+    font-weight: 500;
 }
 
 .widget-dnd > switch {
-    background-color: @surface1;
+    background-color: @button;
     border: none;
-    border-radius: 12px;
+    border-radius: 999px;
 }
 
 .widget-dnd > switch:checked {
-    background-color: @mauve;
+    background-color: @accent;
 }
 
 .widget-dnd > switch slider {
-    background-color: @text;
-    border-radius: 12px;
+    background-color: white;
+    border-radius: 999px;
+    box-shadow: 0 1px 3px alpha(black, 0.3);
 }
 
 /* Media player. */
 .widget-mpris {
-    background-color: @mantle;
-    border-radius: 12px;
-    padding: 8px;
+    background-color: @card;
+    border-radius: 16px;
+    padding: 10px;
     margin: 4px 0;
 }
 
 .widget-mpris-title {
-    font-weight: bold;
-    color: @text;
+    font-weight: 600;
+    color: @label;
 }
 
 .widget-mpris-subtitle {
-    color: @subtext0;
+    color: @secondary;
     font-size: 12px;
 }
 
 .widget-mpris > box > button {
     background: transparent;
-    color: @text;
+    color: @label;
     border: none;
+    border-radius: 999px;
 }
 
 .widget-mpris > box > button:hover {
-    background-color: @surface0;
-    border-radius: 8px;
-}
-
-/* Volume slider. */
-.widget-volume {
-    background-color: @mantle;
-    border-radius: 12px;
-    padding: 8px;
-    margin: 4px 0;
-    color: @text;
-}
-
-.widget-volume trough {
-    background-color: @surface0;
-    border-radius: 12px;
-}
-
-.widget-volume highlight {
-    background-color: @mauve;
-    border-radius: 12px;
-}
-
-.widget-volume slider {
-    background-color: @text;
-    border-radius: 12px;
+    background-color: @button;
 }
 
 /* Empty state. */
 .notification-group-empty,
 .control-center .empty {
-    color: @overlay0;
+    color: @secondary;
 }
 
 .blank-window {

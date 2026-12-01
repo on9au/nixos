@@ -46,11 +46,11 @@ output=$(pw-dump 2>/dev/null | jq -c --arg camera "$camera" --arg previous "$pre
 
 	[.[] | select(.info.state? == "running")] as $running
 	| [
-		{icon: "󰖠", colour: "#a6e3a1", label: "Camera",
+		{icon: "󰖠", colour: "#30d158", label: "Camera",
 			apps: ($camera | split("\n") | map(select(. != "") | tidy) | unique)},
-		{icon: "󰍬", colour: "#fab387", label: "Mic",
+		{icon: "󰍬", colour: "#ff9f0a", label: "Mic",
 			apps: ($running | names("Stream/Input/Audio"))},
-		{icon: "󱎴\u2009", colour: "#cba6f7", label: "Screen",
+		{icon: "󱎴\u2009", colour: "#bf5af2", label: "Screen",
 			apps: ($running | names("Stream/Input/Video"))}
 	]
 	| map(select(.apps != []))

@@ -1,52 +1,37 @@
--- Catppuccin Mocha.
--- Matches the kitty theme in ~/.config/kitty/current-theme.conf and the
--- waybar / fuzzel / swaync stylesheets, so the whole desktop stays in sync.
+-- macOS dark-appearance neutrals and system colours, plus Catppuccin mauve as
+-- the accent: macOS lets people pick the accent, and mauve is the one the
+-- GTK, Qt and kitty themes already use. The same values are in the waybar,
+-- fuzzel and swaync stylesheets and hyprlock.conf.
 --
 -- Hex values are plain strings; use rgba()/rgb() helpers below when a
 -- Hyprland option wants a colour literal.
---
--- Upstream palette: https://github.com/catppuccin/catppuccin
 
 local M = {}
 
 M.hex = {
-    rosewater = "f5e0dc",
-    flamingo  = "f2cdcd",
-    pink      = "f5c2e7",
-    mauve     = "cba6f7",
-    red       = "f38ba8",
-    maroon    = "eba0ac",
-    peach     = "fab387",
-    yellow    = "f9e2af",
-    green     = "a6e3a1",
-    teal      = "94e2d5",
-    sky       = "89dceb",
-    sapphire  = "74c7ec",
-    blue      = "89b4fa",
-    lavender  = "b4befe",
+    white       = "ffffff",
+    black       = "000000",
+    window      = "1e1e20",
 
-    text      = "cdd6f4",
-    subtext1  = "bac2de",
-    subtext0  = "a6adc8",
-    overlay2  = "9399b2",
-    overlay1  = "7f849c",
-    overlay0  = "6c7086",
-    surface2  = "585b70",
-    surface1  = "45475a",
-    surface0  = "313244",
-    base      = "1e1e2e",
-    mantle    = "181825",
-    crust     = "11111b",
+    accent      = "7e50cf",
+    accentLight = "cba6f7",
+
+    red         = "ff453a",
+    orange      = "ff9f0a",
+    yellow      = "ffd60a",
+    green       = "30d158",
+    blue        = "0a84ff",
+    purple      = "bf5af2",
 }
 
---- Opaque colour literal, e.g. rgb("mauve") -> "rgb(cba6f7)"
+--- Opaque colour literal, e.g. rgb("accent") -> "rgb(7e50cf)"
 ---@param name string key in M.hex
 ---@return string
 function M.rgb(name)
     return ("rgb(%s)"):format(M.hex[name])
 end
 
---- Colour literal with alpha, e.g. rgba("base", "cc") -> "rgba(1e1e2ecc)"
+--- Colour literal with alpha, e.g. rgba("white", "4d") -> "rgba(ffffff4d)"
 ---@param name string key in M.hex
 ---@param alpha string two hex digits, "00" transparent .. "ff" opaque
 ---@return string

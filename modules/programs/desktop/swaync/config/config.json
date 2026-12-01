@@ -9,14 +9,14 @@
   "control-center-layer": "top",
   "control-center-positionX": "right",
   "control-center-positionY": "top",
-  "control-center-width": 480,
+  "control-center-width": 380,
   "control-center-height": 700,
   "control-center-margin-top": 8,
-  "control-center-margin-right": 12,
+  "control-center-margin-right": 8,
   "control-center-margin-bottom": 8,
   "control-center-margin-left": 0,
 
-  "notification-window-width": 420,
+  "notification-window-width": 380,
   "notification-icon-size": 48,
   "notification-body-image-height": 160,
   "notification-body-image-width": 200,
@@ -34,7 +34,7 @@
   "hide-on-action": true,
   "script-fail-notify": true,
 
-  "text-empty": "No notifications",
+  "text-empty": "No Notifications",
 
   "cssPriority": "user",
   "ignore-gtk-theme": true,
@@ -45,10 +45,10 @@
     "title": {
       "text": "Notifications",
       "clear-all-button": true,
-      "button-text": "Clear all"
+      "button-text": "Clear All"
     },
     "dnd": {
-      "text": "Do not disturb"
+      "text": "Do Not Disturb"
     },
     "mpris": {
       "autohide": true,
