@@ -30,6 +30,8 @@ in {
     wtype
     # Loads ~/.Xresources for X11 apps' cursor.
     xrdb
+    # bin/powermenu's confirmation for Restart, Shut Down and Log Out.
+    zenity
   ];
 
   # XCURSOR_THEME in hypr/env.lua only reaches X11 clients that inherit it.

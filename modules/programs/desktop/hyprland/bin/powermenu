@@ -1,47 +1,70 @@
 #!/bin/sh
-# Power menu, drawn with fuzzel. Bound to SUPER + Shift + M.
-#
-# Uses fuzzel rather than pulling in wlogout, so it inherits the same theme and
-# font as the launcher and there is one less package to keep configured.
+# Power actions. Given one (lock, sleep, restart, shutdown, logout, server),
+# it runs it: the snowflake's dropdown in waybar calls it that way
+# (waybar/config/power-menu.xml). Given none, it asks with fuzzel, for
+# SUPER + Shift + M -- the same items, so the keyboard reaches them too.
 
 set -eu
 
-choice=$(
-  printf '%s\n' \
-    '󰌾  Lock' \
-    '󰗽  Log out' \
-    '󰒲  Suspend' \
-    '󰜉  Reboot' \
-    '󰐥  Shut down' \
-    '󰒋  Server mode' |
-    fuzzel --dmenu --prompt='󰤁  ' --lines=6 --width=18
-) || exit 0 # dismissed with Escape
+# Restart, Shut Down and Log Out end the session, so they ask first, as the
+# "…" on them promises. Cancel has the focus, so a stray Enter backs out.
+confirm() {
+  zenity --question --title="$1" --text="$2" \
+    --ok-label="$1" --cancel-label=Cancel --default-cancel 2>/dev/null
+}
 
-[ -n "$choice" ] || exit 0
+action=${1:-}
 
-case "$choice" in
-*'Lock')
+if [ -z "$action" ]; then
+  choice=$(
+    printf '%s\n' \
+      '󰌾  Lock Screen' \
+      '󰒲  Sleep' \
+      '󰜉  Restart…' \
+      '󰐥  Shut Down…' \
+      '󰗽  Log Out…' \
+      '󰒋  Server Mode' |
+      fuzzel --dmenu --prompt='󰤁  ' --lines=6 --width=18
+  ) || exit 0 # dismissed with Escape
+
+  case "$choice" in
+  *'Lock Screen') action=lock ;;
+  *'Sleep') action=sleep ;;
+  *'Restart…') action=restart ;;
+  *'Shut Down…') action=shutdown ;;
+  *'Log Out…') action=logout ;;
+  *'Server Mode') action=server ;;
+  *) exit 0 ;;
+  esac
+fi
+
+case "$action" in
+lock)
   # Via logind so hypridle sees the session lock too.
   loginctl lock-session
   ;;
-*'Log out')
+sleep)
+  systemctl suspend
+  ;;
+restart)
+  confirm Restart 'Restart now? Open windows will close.' && systemctl reboot
+  ;;
+shutdown)
+  confirm 'Shut Down' 'Shut down now? Open windows will close.' && systemctl poweroff
+  ;;
+logout)
   # The session is a systemd unit under uwsm, so tearing that down is the
   # clean exit -- telling Hyprland to quit directly leaves the user session
   # units running. Fall back to that only if uwsm is not in charge.
-  if ! uwsm stop 2>/dev/null; then
-    hyprctl dispatch 'hl.dsp.exit()'
+  if confirm 'Log Out' 'Log out now? Open windows will close.'; then
+    uwsm stop 2>/dev/null || hyprctl dispatch 'hl.dsp.exit()'
   fi
   ;;
-*'Suspend')
-  systemctl suspend
-  ;;
-*'Reboot')
-  systemctl reboot
-  ;;
-*'Shut down')
-  systemctl poweroff
-  ;;
-*'Server mode')
+server)
   "$HOME/.local/bin/server-mode" on
+  ;;
+*)
+  echo "usage: powermenu [lock|sleep|restart|shutdown|logout|server]" >&2
+  exit 2
   ;;
 esac

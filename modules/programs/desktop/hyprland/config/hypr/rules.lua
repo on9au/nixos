@@ -98,10 +98,12 @@ hl.window_rule({
 ---------------------
 
 -- Blur the bar, the launcher and the notification centre so they sit on the
--- wallpaper nicely instead of looking pasted on.
+-- wallpaper nicely instead of looking pasted on. blur_popups frosts the bar's
+-- menus too (the snowflake's and the tray's).
 hl.layer_rule({
     name          = "blur-shell",
     match         = { namespace = "^(waybar|swaync-control-center|swaync-notification-window|launcher)$" },
     blur          = true,
+    blur_popups   = true,
     ignore_alpha  = 0.2,
 })

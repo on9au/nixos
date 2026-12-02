@@ -225,12 +225,15 @@ window#waybar.empty #window {
     color: @yellow;
 }
 
-/* Only drawn while the idle lock is off (right-click on the cup). Red rather
- * than yellow because it is the one of the two states that lowers a security
- * setting, and it should not be mistaken for the caffeine cup at a glance. */
+/* Keep Unlocked: dim closed padlock while the idle lock works as normal, red
+ * open one while it is skipped. Red rather than yellow because it is the one
+ * of the two switches that lowers a security setting. */
 #custom-nolock {
+    color: @overlay1;
+}
+
+#custom-nolock.on {
     color: @red;
-    padding-left: 0;
 }
 
 /* ---- KDE Connect ----
@@ -310,31 +313,62 @@ window#waybar.empty #window {
 
 /* ---- Menus and tooltips ---- */
 
-#tray menu {
-    background-color: @base;
+/* Tray menus and the snowflake's dropdown. Popup menus are their own
+ * windows, not children of the module, so the selectors are global. */
+/* Frosted like the bar (blur_popups in hypr/rules.lua) but thicker, since it
+ * is mostly text. The margin leaves the popup window room for the shadow,
+ * whose alpha stays under the rule's ignore_alpha so it isn't blurred. */
+menu {
+    background-color: alpha(@base, 0.85);
     color: @text;
-    border: 1px solid @surface0;
-    border-radius: 10px;
+    border: 1px solid @hairline;
+    border-radius: 12px;
     padding: 5px;
+    margin: 12px;
+    box-shadow: 0 6px 16px alpha(@crust, 0.18);
 }
 
-#tray menu menuitem {
+/* Same grey pill as the bar's hover; corners 12 - 5 = 7. */
+menuitem {
     padding: 4px 10px;
-    border-radius: 5px;
+    border-radius: 7px;
+    transition: background-color 180ms cubic-bezier(0.35, 0.35, 0.25, 1.05);
 }
 
-#tray menu menuitem:hover {
-    background-color: @mauve;
-    color: @crust;
+menuitem:hover {
+    background-color: @hover;
+    color: @text;
 }
 
+menu separator {
+    min-height: 1px;
+    margin: 5px 10px;
+    background-color: @hairline;
+}
+
+/* The window each menu pops up in. The GTK theme paints it solid, which
+ * leaves square corners behind the menu's rounded ones. */
+window.popup,
+window.popup decoration {
+    background-color: transparent;
+    box-shadow: none;
+}
+
+/* Frosted like the menus. It has no room for their shadow: a tooltip is its
+ * own window with nothing around it to draw one in. */
 tooltip {
-    background-color: @mantle;
-    border: 1px solid @surface0;
+    background-color: alpha(@base, 0.85);
+    border: 1px solid @hairline;
     border-radius: 10px;
 }
 
 tooltip label {
     color: @text;
-    padding: 4px;
+    padding: 4px 6px;
+}
+
+/* As with window.popup above: the theme paints this solid and square. */
+tooltip decoration {
+    background-color: transparent;
+    box-shadow: none;
 }

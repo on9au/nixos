@@ -40,11 +40,20 @@
     "custom/notification",
     "clock"
   ],
-  // The Apple menu's place and job: lock, sleep, restart, shut down.
+  // The Apple menu's place and job, and like it a dropdown (power-menu.xml).
   "custom/menu": {
     "format": "󱄅",
     "tooltip": false,
-    "on-click": "$HOME/.local/bin/powermenu"
+    "menu": "on-click",
+    "menu-file": "$HOME/.config/waybar/power-menu.xml",
+    "menu-actions": {
+      "lock": "$HOME/.local/bin/powermenu lock",
+      "sleep": "$HOME/.local/bin/powermenu sleep",
+      "restart": "$HOME/.local/bin/powermenu restart",
+      "shutdown": "$HOME/.local/bin/powermenu shutdown",
+      "logout": "$HOME/.local/bin/powermenu logout",
+      "server": "$HOME/.local/bin/powermenu server"
+    }
   },
   // CPU stays visible; hovering it slides out memory, GPU and temperature.
   "group/stats": {
@@ -243,7 +252,7 @@
   // it over D-Bus. Click to cycle performance / balanced / power-saver.
   "power-profiles-daemon": {
     "format": "{icon}",
-    "tooltip-format": "power profile: {profile}\ndriver: {driver}",
+    "tooltip-format": "Power profile: {profile}\nDriver: {driver}",
     "tooltip": true,
     "format-icons": {
       "default": "󰓅",
@@ -252,33 +261,21 @@
       "power-saver": "󰾆"
     }
   },
-  // Left-click to hold the session awake -- stops hypridle dimming, locking
-  // and suspending under a long build or a film. The coffee cup is lit while
-  // the inhibitor is on.
-  //
-  // Right-click is the weaker version of the same idea: leave every idle
-  // timer running but skip the lock, for stepping away from a machine you are
-  // not worried about. See ~/.local/bin/nolock. There is deliberately no
-  // second button for it -- the padlock in custom/nolock below draws only
-  // while it is on, so the bar stays as it was the rest of the time.
-  //
-  // Right-click reaching a command at all depends on waybar passing button 3
-  // through to ALabel::handleToggle, which it does as long as
-  // "dynamic-timeouts" is off -- with that enabled, button 3 is taken by the
-  // module itself to clear the inhibitor.
+  // Caffeinate: click to hold the session awake -- stops hypridle dimming,
+  // locking and sleeping under a long build or a film. The cup is lit while
+  // it is on.
   "idle_inhibitor": {
     "format": "{icon}",
     "format-icons": {
       "activated": "󰅶",
       "deactivated": "󰾪"
     },
-    "tooltip-format-activated": "idle inhibited\nright-click: disable the idle lock only",
-    "tooltip-format-deactivated": "idle not inhibited\nright-click: disable the idle lock only",
-    "on-click-right": "$HOME/.local/bin/nolock toggle"
+    "tooltip-format-activated": "Caffeinate is on\nThe screen won't dim, lock or sleep.\nClick to turn off.",
+    "tooltip-format-deactivated": "Caffeinate is off\nClick to keep the screen awake."
   },
-  // The open padlock, shown only while the idle lock is off. The script emits
-  // nothing when the flag is clear and waybar hides a custom module with empty
-  // text, so this occupies no space in the normal case.
+  // Keep Unlocked: the weaker switch beside it. Every idle timer still runs
+  // but the idle lock is skipped; see ~/.local/bin/nolock. Always shown, so
+  // it can be clicked on as well as off.
   //
   // "once" plus "signal" rather than an interval: nothing changes the flag
   // except the script itself, and it sends RTMIN+8 when it does.
@@ -288,7 +285,7 @@
     "exec": "$HOME/.local/bin/nolock status",
     "interval": "once",
     "signal": 8,
-    "on-click": "$HOME/.local/bin/nolock off"
+    "on-click": "$HOME/.local/bin/nolock toggle"
   },
   // Camera, mic and screen capture as one group; see scripts/privacy.sh.
   // Hidden while nothing is capturing.

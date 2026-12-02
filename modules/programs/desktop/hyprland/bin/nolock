@@ -17,8 +17,9 @@
 # other `loginctl lock-session` still lock immediately. This gates only the
 # *idle* path.
 #
-# Bound to right-click on the waybar coffee cup; the open padlock that appears
-# beside it is this module, and clicking that padlock turns the flag back off.
+# Toggled by clicking the padlock beside the coffee cup in waybar
+# (custom/nolock): closed while the idle lock is on, open and red while it is
+# off.
 
 set -eu
 
@@ -48,10 +49,11 @@ toggle)
   refresh
   ;;
 status)
-  # Empty output hides a custom module, so the padlock exists only while it
-  # means something.
-  [ -e "$flag" ] || exit 0
-  printf '{"text":"󰍀","tooltip":"idle lock disabled\\nthe screen will still dim, blank and suspend -- it just will not lock\\nclick to re-enable"}\n'
+  if [ -e "$flag" ]; then
+    printf '{"text":"󰍀","class":"on","tooltip":"Keep Unlocked is on\\nThe screen still dims, blanks and sleeps when idle, but stays unlocked.\\nClick to turn off."}\n'
+  else
+    printf '{"text":"󰌾","class":"off","tooltip":"Keep Unlocked is off\\nThe screen locks when idle.\\nClick to keep it unlocked."}\n'
+  fi
   ;;
 lock)
   # The gate itself. Called from hypridle.conf in place of loginctl.

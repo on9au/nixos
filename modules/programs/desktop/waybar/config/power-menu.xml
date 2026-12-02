@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- The snowflake's dropdown (custom/menu in config.jsonc), in the Apple
+     menu's order. Each id is a key in "menu-actions"; "…" marks the items
+     that ask before acting (hyprland/bin/powermenu). -->
+<interface>
+  <object class="GtkMenu" id="menu">
+    <!-- No checkmark column: nothing here is a toggle. -->
+    <property name="reserve-toggle-size">False</property>
+    <!-- Waybar opens it at the pointer; this drops it below the capsule
+         when clicked mid-height, as the Apple menu hangs from the bar. Both
+         offsets take back the 12px shadow margin in style.css. -->
+    <property name="rect-anchor-dx">-12</property>
+    <property name="rect-anchor-dy">8</property>
+    <child>
+      <object class="GtkMenuItem" id="lock">
+        <property name="label">Lock Screen</property>
+      </object>
+    </child>
+    <child>
+      <object class="GtkMenuItem" id="sleep">
+        <property name="label">Sleep</property>
+      </object>
+    </child>
+    <child>
+      <object class="GtkSeparatorMenuItem" id="separator-power"/>
+    </child>
+    <child>
+      <object class="GtkMenuItem" id="restart">
+        <property name="label">Restart…</property>
+      </object>
+    </child>
+    <child>
+      <object class="GtkMenuItem" id="shutdown">
+        <property name="label">Shut Down…</property>
+      </object>
+    </child>
+    <child>
+      <object class="GtkSeparatorMenuItem" id="separator-session"/>
+    </child>
+    <child>
+      <object class="GtkMenuItem" id="logout">
+        <property name="label">Log Out…</property>
+      </object>
+    </child>
+    <child>
+      <object class="GtkSeparatorMenuItem" id="separator-server"/>
+    </child>
+    <child>
+      <object class="GtkMenuItem" id="server">
+        <property name="label">Server Mode</property>
+      </object>
+    </child>
+  </object>
+</interface>
