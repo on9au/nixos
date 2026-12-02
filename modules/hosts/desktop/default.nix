@@ -47,6 +47,7 @@
     ../../programs/desktop/input-method.nix
     ../../programs/desktop/pipewire.nix
     ../../programs/desktop/swaync
+    ../../programs/desktop/vicinae
     ../../programs/desktop/waybar
 
     # Services

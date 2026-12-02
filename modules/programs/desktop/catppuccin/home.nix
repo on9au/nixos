@@ -55,13 +55,22 @@
     };
 
     # standard_dialogs keeps the GTK file picker the gtk3 platform theme gave.
-    qt5ctSettings.Appearance = {
-      standard_dialogs = "gtk3";
-      style = "kvantum";
+    # Fonts as gtk.font: without one qt5ct/qt6ct hand every Qt app Sans Serif
+    # (DejaVu), over even an app's own choice, as with vicinae's. Quoted, or
+    # QSettings reads the commas as a list.
+    qt5ctSettings = {
+      Appearance = {
+        standard_dialogs = "gtk3";
+        style = "kvantum";
+      };
+      Fonts.general = ''"SF Pro Text,11,-1,5,50,0,0,0,0,0"'';
     };
-    qt6ctSettings.Appearance = {
-      standard_dialogs = "gtk3";
-      style = "kvantum";
+    qt6ctSettings = {
+      Appearance = {
+        standard_dialogs = "gtk3";
+        style = "kvantum";
+      };
+      Fonts.general = ''"SF Pro Text,11,-1,5,400,0,0,0,0,0,0,0,0,0,0,1"'';
     };
   };
 }

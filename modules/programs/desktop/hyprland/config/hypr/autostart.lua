@@ -39,6 +39,9 @@ hl.on("hyprland.start", function()
     launch.app("waybar")
     launch.app("swaync")
 
+    -- Launcher daemon; ALT + Space only shows its window.
+    launch.app("vicinae server")
+
     -- Idle handling: dim, lock, then blank the screen. Don't also enable
     -- NixOS's services.hypridle; that runs a second copy.
     launch.app("hypridle")

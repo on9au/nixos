@@ -1,0 +1,67 @@
+# Catppuccin Mocha in the desktop's glass (waybar/config/style.css): the
+# shipped Mocha theme, with a hairline instead of a Surface border, the bar's
+# grey hover pill for the selection, and mauve as the accent.
+
+[meta]
+name = "Mocha Glass"
+description = "Catppuccin Mocha in the waybar and swaync glass."
+variant = "dark"
+inherits = "catppuccin-mocha"
+
+[colors.core]
+background = "#1E1E2E"
+foreground = "#CDD6F4"
+secondary_background = "#181825"
+border = { name = "colors.core.foreground", opacity = 0.10 }
+accent = "#CBA6F7"
+accent_foreground = "#11111B"
+
+[colors.main_window]
+border = { name = "colors.core.foreground", opacity = 0.10 }
+footer = { background = { name = "colors.core.background", opacity = 0 } }
+
+[colors.settings_window]
+border = { name = "colors.core.foreground", opacity = 0.10 }
+
+[colors.text]
+default = "#CDD6F4"
+muted = "#A6ADC8"
+placeholder = "#7F849C"
+selection = { background = "#CBA6F7", foreground = "#11111B" }
+
+[colors.input]
+border = { name = "colors.core.foreground", opacity = 0.10 }
+border_focus = "#CBA6F7"
+border_error = "#F38BA8"
+
+[colors.shortcut]
+border = { name = "colors.core.foreground", opacity = 0.16 }
+
+[colors.button.primary]
+background = { name = "colors.core.foreground", opacity = 0.10 }
+foreground = "#CDD6F4"
+hover = { background = { name = "colors.core.foreground", opacity = 0.16 } }
+focus = { outline = "#CBA6F7" }
+
+[colors.list.item.hover]
+background = { name = "colors.core.foreground", opacity = 0.06 }
+foreground = "#CDD6F4"
+secondary_foreground = "#A6ADC8"
+
+[colors.list.item.selection]
+background = { name = "colors.core.foreground", opacity = 0.12 }
+foreground = "#CDD6F4"
+secondary_background = { name = "colors.core.foreground", opacity = 0.12 }
+secondary_foreground = "#A6ADC8"
+
+[colors.grid.item]
+background = { name = "colors.core.foreground", opacity = 0.08 }
+hover = { outline = { name = "colors.core.foreground", opacity = 0.24 } }
+selection = { outline = "#CBA6F7" }
+
+[colors.scrollbars]
+background = { name = "colors.core.foreground", opacity = 0.16 }
+
+[colors.loading]
+bar = "#CBA6F7"
+spinner = "#CDD6F4"

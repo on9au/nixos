@@ -6,7 +6,7 @@ local host_apps = require("host").load("apps")
 return {
 	terminal = "kitty",
 	file_manager = "nautilus",
-	launcher = "fuzzel",
+	launcher = "vicinae toggle",
 	browser = "firefox",
 
 	-- Screenshots land here; hyprshot creates the directory if missing.
