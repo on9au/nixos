@@ -1,0 +1,62 @@
+/* Glass for GTK 4 and libadwaita apps' floating layer: popovers, menus,
+ * tooltips and alerts, in the waybar menus' Mocha (waybar/config/style.css).
+ * Imported after the Catppuccin theme (../home.nix), so it only overrides
+ * these. Windows themselves stay solid: glass belongs on what floats above
+ * content, not on the content.
+ *
+ * backdrop-filter is what gets the blur: GTK 4 tells the compositor which
+ * regions to blur (blurs of 20px and up) and Hyprland blurs only those, so
+ * without it the glass is merely see-through. Hyprland draws it with its
+ * own blur settings (hypr/looknfeel.lua). */
+
+@define-color glass_base     alpha(#1e1e2e, 0.85);
+@define-color glass_text     #cdd6f4;
+@define-color glass_hairline alpha(#cdd6f4, 0.10);
+@define-color glass_hover    alpha(#cdd6f4, 0.12);
+
+popover > contents,
+popover > arrow {
+    background-color: @glass_base;
+    backdrop-filter: blur(24px);
+    color: @glass_text;
+}
+
+popover > contents {
+    border-radius: 12px;
+    box-shadow: 0 0 0 1px @glass_hairline,
+                0 6px 16px alpha(#11111b, 0.18);
+}
+
+/* Menu rows: the bar's grey hover pill, corners concentric with the menu. */
+popover.menu modelbutton {
+    border-radius: 7px;
+}
+
+popover.menu modelbutton:hover,
+popover.menu modelbutton:selected {
+    background-color: @glass_hover;
+}
+
+popover.menu separator {
+    background-color: @glass_hairline;
+}
+
+tooltip.background {
+    background-color: @glass_base;
+    backdrop-filter: blur(24px);
+    border: 1px solid @glass_hairline;
+    color: @glass_text;
+}
+
+tooltip {
+    border-radius: 10px;
+}
+
+/* Alerts: libadwaita's own windows and in-window sheets, and GTK's. */
+window.messagedialog,
+window.dialog-window.alert,
+dialog-host > dialog.alert sheet,
+window.dialog.message {
+    background-color: @glass_base;
+    backdrop-filter: blur(24px);
+}

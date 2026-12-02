@@ -47,12 +47,15 @@ hl.config({
 
         -- Heavier than before so the bar, launcher and notifications read
         -- as frosted glass; vibrancy keeps colours behind them lively.
+        -- popups frosts apps' menus, popovers and tooltips, which the GTK
+        -- themes in programs/desktop/catppuccin/config make translucent.
         blur = {
             enabled           = true,
             size              = 8,
             passes            = 3,
             vibrancy          = 0.2,
             new_optimizations = true,
+            popups            = true,
         },
     },
 

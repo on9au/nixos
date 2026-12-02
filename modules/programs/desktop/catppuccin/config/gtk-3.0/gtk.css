@@ -1,0 +1,64 @@
+/* Glass for GTK 3 apps' floating layer: menus, tooltips and message dialogs,
+ * in the waybar menus' Mocha (waybar/config/style.css, which is GTK 3 too and
+ * so also picks this up). Loaded on top of the Catppuccin theme, so it only
+ * overrides these. Windows themselves stay solid. ../gtk-4.0/glass.css is the
+ * GTK 4 half. */
+
+@define-color glass_base     alpha(#1e1e2e, 0.85);
+@define-color glass_text     #cdd6f4;
+@define-color glass_hairline alpha(#cdd6f4, 0.10);
+@define-color glass_hover    alpha(#cdd6f4, 0.12);
+
+menu,
+.menu,
+.context-menu {
+    background-color: @glass_base;
+    color: @glass_text;
+    border: 1px solid @glass_hairline;
+    border-radius: 12px;
+    padding: 5px;
+}
+
+menu menuitem,
+.menu menuitem,
+.context-menu menuitem {
+    padding: 4px 10px;
+    border-radius: 7px;
+}
+
+menu menuitem:hover,
+.menu menuitem:hover,
+.context-menu menuitem:hover {
+    background-color: @glass_hover;
+    color: @glass_text;
+}
+
+menu separator,
+.menu separator {
+    min-height: 1px;
+    margin: 5px 10px;
+    background-color: @glass_hairline;
+}
+
+tooltip,
+tooltip.background {
+    background-color: @glass_base;
+    border: 1px solid @glass_hairline;
+    border-radius: 10px;
+    color: @glass_text;
+}
+
+/* The windows menus and tooltips pop up in: the theme paints them solid and
+ * square, which shows behind the rounded corners above. */
+window.popup,
+window.popup decoration,
+.csd.popup decoration,
+tooltip decoration {
+    background-color: transparent;
+    box-shadow: none;
+}
+
+messagedialog,
+messagedialog.background {
+    background-color: @glass_base;
+}

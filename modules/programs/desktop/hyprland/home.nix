@@ -31,7 +31,7 @@ in {
     # Loads ~/.Xresources for X11 apps' cursor.
     xrdb
     # bin/powermenu's confirmation for Restart, Shut Down and Log Out.
-    zenity
+    yad
   ];
 
   # XCURSOR_THEME in hypr/env.lua only reaches X11 clients that inherit it.
@@ -51,6 +51,9 @@ in {
     "uwsm".source = link ./config/uwsm;
     "xdg-desktop-portal".source = link ./config/xdg-desktop-portal;
   };
+
+  # Found by name through GTK_THEME, which only bin/powermenu sets.
+  xdg.dataFile."themes/powermenu-confirm".source = link ./config/powermenu-confirm;
 
   home.file = lib.listToAttrs (map
     (name: lib.nameValuePair ".local/bin/${name}" {source = link (./bin + "/${name}");})

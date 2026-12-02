@@ -7,10 +7,19 @@
 set -eu
 
 # Restart, Shut Down and Log Out end the session, so they ask first, as the
-# "…" on them promises. Cancel has the focus, so a stray Enter backs out.
+# "…" on them promises. Cancel has the focus, so a stray Enter backs out, and
+# Escape cancels too. yad rather than zenity: GTK 3, so it can take a theme
+# of its own (hypr's config/powermenu-confirm) without restyling other apps.
+#
+# $1 is the action's name, $2 its icon, shown large on top as a macOS alert
+# shows the app's.
 confirm() {
-  zenity --question --title="$1" --text="$2" \
-    --ok-label="$1" --cancel-label=Cancel --default-cancel 2>/dev/null
+  GTK_THEME=powermenu-confirm yad --title="$1" \
+    --text="<span font='FiraCode Nerd Font Propo 26'>$2</span>
+<span size='x-large' weight='600'>$1?</span>
+<span foreground='#a6adc8'>Open windows will close.</span>" \
+    --text-align=center --button=Cancel:1 --button="$1:0" --buttons-layout=spread \
+    --undecorated --fixed --center --on-top --skip-taskbar --borders=24 --width=372 2>/dev/null
 }
 
 action=${1:-}
@@ -47,16 +56,16 @@ sleep)
   systemctl suspend
   ;;
 restart)
-  confirm Restart 'Restart now? Open windows will close.' && systemctl reboot
+  confirm Restart 󰜉 && systemctl reboot
   ;;
 shutdown)
-  confirm 'Shut Down' 'Shut down now? Open windows will close.' && systemctl poweroff
+  confirm 'Shut Down' 󰐥 && systemctl poweroff
   ;;
 logout)
   # The session is a systemd unit under uwsm, so tearing that down is the
   # clean exit -- telling Hyprland to quit directly leaves the user session
   # units running. Fall back to that only if uwsm is not in charge.
-  if confirm 'Log Out' 'Log out now? Open windows will close.'; then
+  if confirm 'Log Out' 󰗽; then
     uwsm stop 2>/dev/null || hyprctl dispatch 'hl.dsp.exit()'
   fi
   ;;

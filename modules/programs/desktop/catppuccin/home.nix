@@ -14,6 +14,20 @@
     };
     # libadwaita ignores gtk-theme-name; this imports the theme's CSS instead.
     gtk4.theme = config.gtk.theme;
+    # After that import, so the glass overrides the theme's floating layer.
+    gtk4.extraCss = ''@import url("file://${config.xdg.configHome}/gtk-4.0/glass.css");'';
+    # The bar's face, for every GTK app's interface.
+    font = {
+      name = "SF Pro Text";
+      size = 11;
+    };
+  };
+
+  # Live links, so edits to the glass apply to newly opened windows without
+  # a rebuild. GTK 3 loads gtk.css on top of the theme by itself.
+  xdg.configFile = {
+    "gtk-3.0/gtk.css".source = config.lib.dotfiles.link ./config/gtk-3.0/gtk.css;
+    "gtk-4.0/glass.css".source = config.lib.dotfiles.link ./config/gtk-4.0/glass.css;
   };
 
   # GTK4/libadwaita apps take dark mode from here, not from gtk.theme.
