@@ -62,3 +62,37 @@ messagedialog,
 messagedialog.background {
     background-color: @glass_base;
 }
+
+/* Their buttons, as in bin/powermenu's confirmation (its own theme is in
+ * hyprland/config/powermenu-confirm). */
+messagedialog .dialog-action-area button {
+    min-height: 36px;
+    padding: 0 14px;
+    border: none;
+    border-radius: 8px;
+    background-image: none;
+    background-color: alpha(#cdd6f4, 0.10);
+    box-shadow: none;
+    color: @glass_text;
+    font-weight: 500;
+}
+
+messagedialog .dialog-action-area button:hover {
+    background-color: alpha(#cdd6f4, 0.16);
+}
+
+messagedialog .dialog-action-area button:focus {
+    box-shadow: inset 0 0 0 2px alpha(#cba6f7, 0.8);
+}
+
+messagedialog .dialog-action-area button.destructive-action label {
+    color: #f38ba8;
+}
+
+messagedialog .dialog-action-area button.suggested-action {
+    background-color: #cba6f7;
+}
+
+messagedialog .dialog-action-area button.suggested-action label {
+    color: #11111b;
+}

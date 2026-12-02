@@ -60,3 +60,67 @@ window.dialog.message {
     background-color: @glass_base;
     backdrop-filter: blur(24px);
 }
+
+/* Alert buttons, as in bin/powermenu's confirmation: filled grey, the grey
+ * hover, a mauve ring on the focused one, red text for destructive actions
+ * and a mauve fill for the suggested one. GtkMessageDialog lays them out in
+ * .dialog-action-area, libadwaita's alerts in .response-area.
+ *
+ * Catppuccin draws these edge to edge instead: a line above, lines between,
+ * and only the window's outer corners rounded, set per :first-child,
+ * :last-child and :only-child. Each of those is matched here too, or its
+ * more specific rule wins and leaves one rounded corner per button. */
+window.dialog.message .dialog-action-area,
+window.messagedialog .response-area,
+dialog.alert .response-area {
+    border-top: none;
+    margin: 0;
+    padding: 4px 24px 24px;
+    border-spacing: 8px;
+}
+
+window.dialog.message .dialog-action-area > button,
+window.dialog.message .dialog-action-area > button:first-child,
+window.dialog.message .dialog-action-area > button:last-child,
+window.dialog.message .dialog-action-area > button:only-child,
+window.dialog.message .dialog-action-area > button:not(:last-child),
+window.messagedialog .response-area button,
+window.messagedialog .response-area button:first-child,
+window.messagedialog .response-area button:last-child,
+window.messagedialog .response-area button:only-child,
+dialog.alert .response-area > button {
+    min-height: 36px;
+    padding: 0 14px;
+    border: none;
+    border-radius: 8px;
+    background-color: alpha(#cdd6f4, 0.10);
+    box-shadow: none;
+    color: @glass_text;
+    font-weight: 500;
+}
+
+window.dialog.message .dialog-action-area > button:hover,
+window.messagedialog .response-area button:hover,
+dialog.alert .response-area > button:hover {
+    background-color: alpha(#cdd6f4, 0.16);
+}
+
+window.dialog.message .dialog-action-area > button:focus-visible,
+window.messagedialog .response-area button:focus-visible,
+dialog.alert .response-area > button:focus-visible {
+    outline: none;
+    box-shadow: inset 0 0 0 2px alpha(#cba6f7, 0.8);
+}
+
+window.dialog.message .dialog-action-area > button.destructive-action:not(:disabled),
+window.messagedialog .response-area button.destructive,
+dialog.alert .response-area > button.destructive {
+    color: #f38ba8;
+}
+
+window.dialog.message .dialog-action-area > button.suggested-action:not(:disabled),
+window.messagedialog .response-area button.suggested,
+dialog.alert .response-area > button.suggested {
+    background-color: #cba6f7;
+    color: #11111b;
+}
