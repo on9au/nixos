@@ -125,6 +125,10 @@
   sops.defaultSopsFile = ./secrets.yaml;
   # An address or suburb for waybar's scripts/weather.sh, at its default path.
   sops.secrets."weather/location".owner = config.primaryUser;
+  # The stop for vicinae's next-tram extension, at their default paths.
+  sops.secrets."tram/direction".owner = config.primaryUser;
+  sops.secrets."tram/route".owner = config.primaryUser;
+  sops.secrets."tram/stop".owner = config.primaryUser;
 
   greeterWallpaper = ./regreet-wallpaper.jpg;
 

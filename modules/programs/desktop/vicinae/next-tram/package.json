@@ -1,0 +1,34 @@
+{
+  "name": "next-tram",
+  "title": "Next Tram",
+  "description": "The next trams from the stop in the tram secrets, from TramTracker.",
+  "icon": "tram.png",
+  "author": "on9au",
+  "license": "MIT",
+  "platforms": [
+    "Linux"
+  ],
+  "commands": [
+    {
+      "name": "next-tram",
+      "title": "Next Tram",
+      "description": "The next trams from the stop in the tram secrets.",
+      "mode": "view",
+      "keywords": [
+        "tramtracker",
+        "yarra trams",
+        "ptv"
+      ]
+    }
+  ],
+  "scripts": {
+    "build": "vici build -o dist",
+    "dev": "vici develop"
+  },
+  "dependencies": {
+    "@vicinae/api": "0.30.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0"
+  }
+}

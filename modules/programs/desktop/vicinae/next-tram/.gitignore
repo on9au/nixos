@@ -1,0 +1,4 @@
+node_modules/
+dist/
+# Written by vici on every build.
+vicinae-env.d.ts
