@@ -17,7 +17,6 @@
     ../../programs/macos/borders
     ../../programs/macos/ghostty
     ../../programs/macos/karabiner
-    ../../programs/macos/sketchybar
 
     # Shell and development
     ../../programs/development/claude-code

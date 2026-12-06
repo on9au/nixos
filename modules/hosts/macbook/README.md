@@ -10,14 +10,13 @@ Linux desktop has its closest macOS analog:
 | Linux / Hyprland | macOS | module |
 | --- | --- | --- |
 | Hyprland | AeroSpace | [`programs/macos/aerospace`](../../programs/macos/aerospace) |
-| waybar | SketchyBar | [`programs/macos/sketchybar`](../../programs/macos/sketchybar) |
 | `looknfeel.lua` borders | JankyBorders | [`programs/macos/borders`](../../programs/macos/borders) |
 | kitty | Ghostty, for background blur, which kitty only does on Wayland | [`programs/macos/ghostty`](../../programs/macos/ghostty) |
 | `kb_options` in `input.lua` | Karabiner-Elements | [`programs/macos/karabiner`](../../programs/macos/karabiner/config/README.md) |
 | key repeat, input switching | `system.defaults` | [`system/darwin/defaults.nix`](../../system/darwin/defaults.nix) |
 
 Not ported, because macOS has nothing to port them to: hypridle/hyprlock, the
-power menu, swaync, fcitx5, `power-profiles-daemon`, and the tray, which is why
+power menu, swaync, fcitx5, waybar (the native menu bar stays), `power-profiles-daemon`, and the tray, which is why
 Steam isn't in `aerospace/config/autostart.sh`.
 
 ## Bring-up
@@ -65,25 +64,6 @@ reasoning for each rule.
 | **Cmd + arrows** | line / document jumps | `Home` / `End` |
 
 macOS's screenshot shortcuts move with the swap: **`Ctrl+Shift+3/4/5`**.
-
-## On a different Mac: re-measure the bar
-
-`height`, `notch_width` and `notch_display_height` in `sketchybarrc` come from
-this panel and don't transfer. A wrong value shows as a bar taller than the
-menu bar, or a notch mask that swallows the items beside it:
-
-```bash
-swift - <<'EOF'
-import AppKit
-let s = NSScreen.main!
-print("safeAreaInsets top:", s.safeAreaInsets.top)   // -> height, notch_display_height
-if let l = s.auxiliaryTopLeftArea, let r = s.auxiliaryTopRightArea {
-    print("notch width:", r.minX - l.maxX)           // -> notch_width
-}
-EOF
-```
-
-`gaps.outer.top` in `aerospace.toml` stays as it is.
 
 ## YubiKey and SSH
 

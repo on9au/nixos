@@ -6,7 +6,7 @@
 # Mirrors the desktop host's assignments exactly (kitty -> Ghostty, same
 # workspace numbers): terminal on 1, browser on 2, Discord on 6, Spotify on
 # 7. Steam isn't ported -- it was tray-only there (-silent, no window to
-# place) and SketchyBar has no systray to put an icon in anyway.
+# place).
 
 set -eu
 

@@ -18,8 +18,7 @@ in {
       tilesize = 40;
 
       # 1 = off, 12 = Notification Centre. Bottom-right ships as Quick Note,
-      # and focus-follows-mouse flings the pointer into corners. Top-right
-      # stands in for clicking the clock, which SketchyBar's doesn't do.
+      # and focus-follows-mouse flings the pointer into corners.
       wvous-bl-corner = 1;
       wvous-br-corner = 1;
       wvous-tl-corner = 1;
@@ -34,8 +33,9 @@ in {
       # does nothing.
       ApplePressAndHoldEnabled = false;
 
-      # SketchyBar draws in the native menu bar's strip.
-      _HIHideMenuBar = true;
+      # Explicit, not left to the default: a removed setting isn't written back,
+      # so the menu bar SketchyBar used to hide would stay hidden.
+      _HIHideMenuBar = false;
       AppleInterfaceStyle = "Dark";
       AppleShowAllExtensions = true;
       NSAutomaticWindowAnimationsEnabled = false;

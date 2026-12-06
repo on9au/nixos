@@ -69,25 +69,15 @@ focus-follows-mouse.enabled = true
 # there's no multi-monitor pinning to port since this machine has one screen.
 persistent-workspaces = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10"]
 
-# Fires on every workspace switch so SketchyBar's workspace module can repaint
-# on the event instead of polling. See sketchybar/plugins/aerospace_workspace.sh.
-exec-on-workspace-change = ['/bin/bash', '-c',
-    'sketchybar --trigger aerospace_workspace_change FOCUSED_WORKSPACE=$AEROSPACE_FOCUSED_WORKSPACE'
-]
-
 # gaps_in=5 / gaps_out=12 in looknfeel.lua, uniformly on all four edges.
 #
 # AeroSpace tiles within NSScreen.visibleFrame, not the raw screen frame --
-# that already excludes the OS's reserved top strip, regardless of whether
-# the native menu bar is visually hidden. That strip is 32pt on this 14" MBP
-# and was 38pt on the 15" Air; either way it is the same strip SketchyBar's
-# bar occupies, and sketchybarrc's `height` is set to match it.
+# that already excludes the menu bar's strip (32pt on this 14" MBP).
 #
 # So this value does NOT need the bar's height added to it -- doing so
 # double-counts the strip: a previous version set this to 50 (38 bar + 12)
 # and the actual gap came out to 88pt, not 50. Plain 12 lands windows
-# exactly 12pt below the bar, and needed no change when the strip went
-# 38 -> 32.
+# exactly 12pt below the bar.
 gaps.inner.horizontal = 5
 gaps.inner.vertical = 5
 gaps.outer.left = 12

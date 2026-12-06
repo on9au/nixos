@@ -132,7 +132,7 @@ procedures and overviews:
 | --- | --- |
 | Conventions: layout, style, doc rules, temporary workarounds, checking a change | [`CONVENTIONS.md`](CONVENTIONS.md) |
 | Desktop: hardware, disk and Windows dual-boot, resizing, secrets, backups | [`hosts/desktop`](modules/hosts/desktop/README.md) |
-| MacBook: bring-up, keyboard, the bar, SSH | [`hosts/macbook`](modules/hosts/macbook/README.md) |
+| MacBook: bring-up, keyboard, SSH | [`hosts/macbook`](modules/hosts/macbook/README.md) |
 | Karabiner's rules | [`programs/macos/karabiner`](modules/programs/macos/karabiner/config/README.md) |
 | WSL | [`hosts/wsl`](modules/hosts/wsl/README.md) |
 | Homelab: services, reinstall and restore, Kanidm, Actual, bridges, backups | [`hosts/homelab`](modules/hosts/homelab/README.md) |
