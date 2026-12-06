@@ -10,7 +10,6 @@ Linux desktop has its closest macOS analog:
 | Linux / Hyprland | macOS | module |
 | --- | --- | --- |
 | Hyprland | AeroSpace | [`programs/macos/aerospace`](../../programs/macos/aerospace) |
-| `looknfeel.lua` borders | JankyBorders | [`programs/macos/borders`](../../programs/macos/borders) |
 | kitty | Ghostty, for background blur, which kitty only does on Wayland | [`programs/macos/ghostty`](../../programs/macos/ghostty) |
 | `kb_options` in `input.lua` | Karabiner-Elements | [`programs/macos/karabiner`](../../programs/macos/karabiner/config/README.md) |
 | key repeat, input switching | `system.defaults` | [`system/darwin/defaults.nix`](../../system/darwin/defaults.nix) |

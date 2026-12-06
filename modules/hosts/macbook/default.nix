@@ -14,7 +14,6 @@
     # Desktop
     ../../programs/macos/aerospace
     ../../programs/macos/apps.nix
-    ../../programs/macos/borders
     ../../programs/macos/ghostty
     ../../programs/macos/karabiner
 
