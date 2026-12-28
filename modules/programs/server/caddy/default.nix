@@ -9,7 +9,7 @@
       "github.com/caddy-dns/cloudflare@v0.2.4"
       "github.com/lucaslorentz/caddy-docker-proxy/v2@v2.13.1"
     ];
-    hash = "sha256-z+7pmdXLrX4IcrLt1rz0wNhiD188dhuLXYgX+9VNnMo=";
+    hash = "sha256-bcdNO4QU/rlXP5At+kJ4PkvDbZBOdGjvusGJsSiLp+E=";
   };
 
   # https://www.cloudflare.com/ips/

@@ -46,18 +46,19 @@ in {
     })
     runs;
 
-  systemd.services = lib.mapAttrs' (name: _:
-    lib.nameValuePair "docker-${name}" {
-      # The run logs in with a session made for it, deleted when it stops.
-      preStart = "${lib.getExe session} mint /run/${name}/session.env --ask";
-      postStop = "${lib.getExe session} revoke /run/${name}/session.env";
-      serviceConfig = {
-        # One classification, then the process exits.
-        Restart = lib.mkForce "no";
-        RuntimeDirectory = name;
-        RuntimeDirectoryMode = "0700";
-        RuntimeMaxSec = "2h";
-      };
-    })
-  runs;
+  systemd.services =
+    lib.mapAttrs' (name: _:
+      lib.nameValuePair "docker-${name}" {
+        # The run logs in with a session made for it, deleted when it stops.
+        preStart = "${lib.getExe session} mint /run/${name}/session.env --ask";
+        postStop = "${lib.getExe session} revoke /run/${name}/session.env";
+        serviceConfig = {
+          # One classification, then the process exits.
+          Restart = lib.mkForce "no";
+          RuntimeDirectory = name;
+          RuntimeDirectoryMode = "0700";
+          RuntimeMaxSec = "2h";
+        };
+      })
+    runs;
 }

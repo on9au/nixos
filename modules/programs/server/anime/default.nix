@@ -87,14 +87,15 @@ in {
   # rather than a docker port: Seanime is in gluetun's namespace, which would
   # route replies to the LAN into the tunnel. The NixOS firewall, which
   # docker's published ports skip, lets in only the LAN.
-  systemd.sockets = lib.mapAttrs' (name: port:
-    lib.nameValuePair "anime-lan-${name}" {
-      wantedBy = ["sockets.target"];
-      listenStreams = ["${lan.address}:${toString port}"];
-      # Up before networkd has assigned the address.
-      socketConfig.FreeBind = true;
-    })
-  lanPorts;
+  systemd.sockets =
+    lib.mapAttrs' (name: port:
+      lib.nameValuePair "anime-lan-${name}" {
+        wantedBy = ["sockets.target"];
+        listenStreams = ["${lan.address}:${toString port}"];
+        # Up before networkd has assigned the address.
+        socketConfig.FreeBind = true;
+      })
+    lanPorts;
 
   systemd.services =
     lib.mapAttrs' (name: port:

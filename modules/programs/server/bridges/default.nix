@@ -38,26 +38,27 @@ in {
     }
   ];
 
-  virtualisation.oci-containers.containers = lib.mapAttrs' (name: bridge:
-    lib.nameValuePair "mautrix-${name}" {
-      image = bridge.image;
-      volumes = ["/var/lib/homelab/bridges/${name}/data:/data"];
-      networks = ["proxy"];
-      # docker-run.sh chowns /data, then drops to the bridge's user.
-      capabilities = {
-        CHOWN = true;
-        DAC_OVERRIDE = true;
-        FOWNER = true;
-        SETGID = true;
-        SETUID = true;
-      };
-      # Direct media: the bridge mints signed mxc:// URIs on its own server name
-      # and serves the bytes itself, so the whole subdomain has to reach it --
-      # federation media, client media, /_matrix/key and .well-known.
-      labels = lib.optionalAttrs (bridge.mediaPort != null) {
-        caddy = "${name}-media.opena0.net";
-        "caddy.reverse_proxy" = "{{upstreams ${toString bridge.mediaPort}}}";
-      };
-    })
-  bridges;
+  virtualisation.oci-containers.containers =
+    lib.mapAttrs' (name: bridge:
+      lib.nameValuePair "mautrix-${name}" {
+        image = bridge.image;
+        volumes = ["/var/lib/homelab/bridges/${name}/data:/data"];
+        networks = ["proxy"];
+        # docker-run.sh chowns /data, then drops to the bridge's user.
+        capabilities = {
+          CHOWN = true;
+          DAC_OVERRIDE = true;
+          FOWNER = true;
+          SETGID = true;
+          SETUID = true;
+        };
+        # Direct media: the bridge mints signed mxc:// URIs on its own server name
+        # and serves the bytes itself, so the whole subdomain has to reach it --
+        # federation media, client media, /_matrix/key and .well-known.
+        labels = lib.optionalAttrs (bridge.mediaPort != null) {
+          caddy = "${name}-media.opena0.net";
+          "caddy.reverse_proxy" = "{{upstreams ${toString bridge.mediaPort}}}";
+        };
+      })
+    bridges;
 }
