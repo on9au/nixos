@@ -8,6 +8,7 @@
       ln -s ${furnace.src}/demos $out/share/furnace/demos
     '')
     godot-mono # game dev with C#
+    inkscape # vector drawing and SVG editing
     krita # drawing and painting, with the tablet
     openutau # singing synthesis, a free Vocaloid alternative
     reaper # audio recording and mixing
