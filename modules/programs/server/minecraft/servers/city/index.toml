@@ -2,50 +2,45 @@ hash-format = "sha256"
 
 [[files]]
 file = "mods/axiom.pw.toml"
-hash = "fe73a283c66bf0dd1ac9b133fe9a344a1dcef7760fea285a041ce710c2690220"
+hash = "30f0040f4e17a34a94f2a5f9c69702ce672da35bdb3967ad46ea6505def01ba8"
 metafile = true
 
 [[files]]
 file = "mods/c2me-fabric.pw.toml"
-hash = "70b2a115b12368173e9ddc8d9eda97198dfa3fd39aef92fc4c94d104eaef0474"
+hash = "8692e241e2359e37b1682f5889f7314b1aec6dd7ba2eb111332463a5f28a1acd"
 metafile = true
 
 [[files]]
 file = "mods/fabric-api.pw.toml"
-hash = "8435fe34f180c963234295c6bf8de293b3450d74f2ab74389ac9bdf198d84612"
+hash = "bcc2fee71fdfe0d65c32796092ad7874d2cec86583a2e69f9785a17ca0df9765"
 metafile = true
 
 [[files]]
 file = "mods/ferrite-core.pw.toml"
-hash = "2b338e9d3f0f2706e4989bb611e408d3b56438df16875358a3080dd26061d5ca"
+hash = "069d81cab53c0141459ad4d70bcf3e10f17652f24cc62d3b4a0fc2cd2b700871"
 metafile = true
 
 [[files]]
 file = "mods/krypton.pw.toml"
-hash = "954646f4ee1509ca05e3d8ea9401d92c182db472fdd9936aa81dd2146a237eeb"
+hash = "4d8432eed6984a86acf6c9f056755b3f9082eb8fcb5b3f37e96498e7871e40c9"
 metafile = true
 
 [[files]]
 file = "mods/lithium.pw.toml"
-hash = "57fc1c61ba53059ccb27647cf44d4b8671ccf284fcd869ec1b6c04a94eb8335e"
+hash = "e261f22c7f691acd2d361877e7142f71060d14f3d4cac4110940137c20ce997a"
 metafile = true
 
 [[files]]
-file = "mods/modernfix.pw.toml"
-hash = "af6cdd0fcc0d327c5d26c3c0fb49cf238d572be9985420aba71a4f2bddc01583"
+file = "mods/scalablelux.pw.toml"
+hash = "d8933d8214355ceb7022346c2fd97e08b2669271c9f8d4bc095f93426ceef4f7"
 metafile = true
 
 [[files]]
-file = "mods/starlight.pw.toml"
-hash = "75e3fb7d66b8e29bfc31b39e123c62c67fcb11d4614f2c6ac16df18a1b5e3eaf"
+file = "mods/servercore.pw.toml"
+hash = "4749bc4f6cd6687815cea963182e76e1f7a0679d95da7eed7afcccceee620ff5"
 metafile = true
 
 [[files]]
 file = "mods/worldedit.pw.toml"
-hash = "3dbe94f135a1e520b75a6ba9490e62645d600fcba95302f316fa1d1343cb59ad"
-metafile = true
-
-[[files]]
-file = "mods/zfastnoise.pw.toml"
-hash = "b7dd12c30fe20b89b1eee30e8ce49c4b8fcce8a0b466ab2419b5df0e63d85b63"
+hash = "7a5c3bfa2b6572c8e2d859e77798fdad5c69bdc027e4040d4f98f53e812875a5"
 metafile = true
