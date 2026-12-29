@@ -66,11 +66,9 @@ them all operators too.
 
 ## city
 
-The server side of the
-[Block Railway Engineering](https://modrinth.com/modpack/block-railway-engineering)
-modpack, MTR_Only edition, with Terralith in place of its No Caves datapack:
-both rewrite the overworld's cave and terrain noise. Players join with that
-modpack, at the game version `pack.toml` names; Terralith is server-side only.
+A creative building server on vanilla terrain: Axiom, WorldEdit and optimisation
+mods. Joining needs only the game version `pack.toml` names; using Axiom needs
+it in the player's client too.
 
 ## Running them
 
