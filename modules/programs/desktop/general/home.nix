@@ -23,6 +23,8 @@
     profiles.default = {
       path = "52sifgke.default";
       storeId = "5ff869d2";
+      # Untagged Han text otherwise uses Japanese fonts.
+      settings."intl.accept_languages" = "en-AU, en, zh-CN";
     };
 
     betterfox = {

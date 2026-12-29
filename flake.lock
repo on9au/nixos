@@ -76,6 +76,26 @@
         "type": "github"
       }
     },
+    "chinese-fonts-overlay": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1797908382,
+        "narHash": "sha256-2r4WgW+4h6nrx/YS0+I+TJlens75rg+5fjPCqEdd2VM=",
+        "owner": "brsvh",
+        "repo": "chinese-fonts-overlay",
+        "rev": "912af5ad42c0c9d7fb7576ea2cb2f4262d8db0c6",
+        "type": "github"
+      },
+      "original": {
+        "owner": "brsvh",
+        "repo": "chinese-fonts-overlay",
+        "type": "github"
+      }
+    },
     "ci": {
       "inputs": {
         "blueprint": "blueprint",
@@ -430,6 +450,7 @@
       "inputs": {
         "apple-fonts": "apple-fonts",
         "betterfox-nix": "betterfox-nix",
+        "chinese-fonts-overlay": "chinese-fonts-overlay",
         "disko": "disko",
         "home-manager": "home-manager",
         "lanzaboote": "lanzaboote",

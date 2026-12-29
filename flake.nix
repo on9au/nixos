@@ -29,6 +29,11 @@
 
     betterfox-nix.url = "github:HeitorAugustoLN/betterfox-nix";
 
+    chinese-fonts-overlay = {
+      url = "github:brsvh/chinese-fonts-overlay";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     nix-index-database = {
       url = "github:nix-community/nix-index-database";
       inputs.nixpkgs.follows = "nixpkgs";
