@@ -66,9 +66,9 @@ them all operators too.
 
 ## city
 
-A creative building server on vanilla terrain: Axiom, WorldEdit and optimisation
-mods. Joining needs only the game version `pack.toml` names; using Axiom needs
-it in the player's client too.
+A creative building server on vanilla terrain: Axiom, WorldEdit, Image2Map,
+No Chat Reports and optimisation mods. Joining needs only the game version
+`pack.toml` names; using Axiom needs it in the player's client too.
 
 ## Running them
 

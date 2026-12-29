@@ -21,6 +21,11 @@ hash = "069d81cab53c0141459ad4d70bcf3e10f17652f24cc62d3b4a0fc2cd2b700871"
 metafile = true
 
 [[files]]
+file = "mods/image2map.pw.toml"
+hash = "c20f796b7ed8b8f1a8faadeda771b563a2a158cf1b81d90cb339d56abace2918"
+metafile = true
+
+[[files]]
 file = "mods/krypton.pw.toml"
 hash = "4d8432eed6984a86acf6c9f056755b3f9082eb8fcb5b3f37e96498e7871e40c9"
 metafile = true
@@ -28,6 +33,11 @@ metafile = true
 [[files]]
 file = "mods/lithium.pw.toml"
 hash = "e261f22c7f691acd2d361877e7142f71060d14f3d4cac4110940137c20ce997a"
+metafile = true
+
+[[files]]
+file = "mods/no-chat-reports.pw.toml"
+hash = "5703b6163c4d57419252536c5b9d59d28baf71d33474dff381f05e8229952fe4"
 metafile = true
 
 [[files]]
