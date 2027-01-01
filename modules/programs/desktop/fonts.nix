@@ -31,4 +31,21 @@
     # nix-style: ignore-order
     monospace = ["FiraCode Nerd Font Mono" "Noto Sans Mono CJK SC"];
   };
+
+  # Apps that list Windows' fonts for Chinese, Discord among them, ask for
+  # YaHei and then SimSun, which fontconfig answers with a serif.
+  fonts.fontconfig.localConf = ''
+    <?xml version="1.0"?>
+    <!DOCTYPE fontconfig SYSTEM "urn:fontconfig:fonts.dtd">
+    <fontconfig>
+      <match target="pattern">
+        <test name="family">
+          <string>Microsoft YaHei</string>
+        </test>
+        <edit name="family" mode="assign" binding="strong">
+          <string>PingFang SC</string>
+        </edit>
+      </match>
+    </fontconfig>
+  '';
 }
