@@ -31,9 +31,12 @@ camera=$(
     while read -r pid; do basename "$(readlink "/proc/$pid/exe")" 2>/dev/null; done
 )
 
+zh=false
+case ${LC_ALL:-${LC_MESSAGES:-${LANG:-}}} in zh*) zh=true ;; esac
+
 # Running capture streams only; stream.monitor is a level meter such as
 # pavucontrol's, not a recording.
-output=$(pw-dump 2>/dev/null | jq -c --arg camera "$camera" --arg previous "$previous" '
+output=$(pw-dump 2>/dev/null | jq -c --arg camera "$camera" --arg previous "$previous" --argjson zh "$zh" '
 	# NixOS wrappers rename the binary to .<name>-wrapped.
 	def tidy: ltrimstr(".") | rtrimstr("-wrapped");
 	def names(class):
@@ -46,11 +49,11 @@ output=$(pw-dump 2>/dev/null | jq -c --arg camera "$camera" --arg previous "$pre
 
 	[.[] | select(.info.state? == "running")] as $running
 	| [
-		{icon: "󰖠", colour: "#a6e3a1", label: "Camera",
+		{icon: "󰖠", colour: "#a6e3a1", label: "Camera", zh: "摄像头",
 			apps: ($camera | split("\n") | map(select(. != "") | tidy) | unique)},
-		{icon: "󰍬", colour: "#fab387", label: "Mic",
+		{icon: "󰍬", colour: "#fab387", label: "Mic", zh: "麦克风",
 			apps: ($running | names("Stream/Input/Audio"))},
-		{icon: "󱎴\u2009", colour: "#cba6f7", label: "Screen",
+		{icon: "󱎴\u2009", colour: "#cba6f7", label: "Screen", zh: "屏幕",
 			apps: ($running | names("Stream/Input/Video"))}
 	]
 	| map(select(.apps != []))
@@ -58,7 +61,7 @@ output=$(pw-dump 2>/dev/null | jq -c --arg camera "$camera" --arg previous "$pre
 	| (map(.label | ascii_downcase) - $before) as $new
 	| if . == [] then empty else {
 		text: map("<span color=\"\(.colour)\">\(.icon)</span>") | join("\u2009\u2009"),
-		tooltip: map("\(.label): \(.apps | join(", ") | esc)") | join("\n"),
+		tooltip: map("\(if $zh then .zh + "：" else .label + ": " end)\(.apps | join(", ") | esc)") | join("\n"),
 		alt: map(.label | ascii_downcase) | join(" "),
 		class: (if $new == [] then "" else "flash-\($new[0])" end)
 	} end

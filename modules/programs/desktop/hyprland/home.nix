@@ -57,7 +57,7 @@ in {
 
   home.file = lib.listToAttrs (map
     (name: lib.nameValuePair ".local/bin/${name}" {source = link (./bin + "/${name}");})
-    ["cliphist-store" "colorpicker" "dev" "emoji" "nolock" "powermenu" "server-mode"]);
+    ["cliphist-store" "colorpicker" "dev" "emoji" "nolock" "powermenu" "server-mode" "swaync-zh"]);
 
   # Discord and Steam recreate these when their launch-on-startup toggle is
   # used; uwsm would start a second copy alongside hypr/hosts/*/autostart.lua.

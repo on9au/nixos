@@ -22,9 +22,18 @@ rgb) format=rgb ;;
   ;;
 esac
 
+app='Colour picker' copied='Copied to clipboard'
+missing='hyprpicker is not installed' unexpected='Unexpected output from hyprpicker'
+case ${LC_ALL:-${LC_MESSAGES:-${LANG:-}}} in
+zh*)
+  app='取色器' copied='已复制到剪贴板'
+  missing='未安装 hyprpicker' unexpected='hyprpicker 输出异常'
+  ;;
+esac
+
 if ! command -v hyprpicker >/dev/null 2>&1; then
-  notify-send -a 'Colour picker' -u critical \
-    'hyprpicker is not installed' 'add it to hyprland/home.nix'
+  notify-send -a "$app" -u critical \
+    "$missing" 'add it to hyprland/home.nix'
   exit 1
 fi
 
@@ -50,8 +59,8 @@ hex=$(hyprpicker -f hex -b -l -r -q) || exit 0
 case "$hex" in
 '#'[0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f]) ;;
 *)
-  notify-send -a 'Colour picker' -u critical \
-    'Unexpected output from hyprpicker' "$hex"
+  notify-send -a "$app" -u critical \
+    "$unexpected" "$hex"
   exit 1
   ;;
 esac
@@ -90,9 +99,9 @@ fi
 
 # x-canonical-private-synchronous replaces the previous swatch instead of
 # stacking one notification per pick; swaync honours it.
-set -- -a 'Colour picker' -h string:x-canonical-private-synchronous:colorpicker
+set -- -a "$app" -h string:x-canonical-private-synchronous:colorpicker
 if [ -n "$icon" ]; then
   set -- "$@" -i "$icon"
 fi
 
-exec notify-send "$@" "$value" 'Copied to clipboard'
+exec notify-send "$@" "$value" "$copied"

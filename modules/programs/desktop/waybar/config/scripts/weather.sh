@@ -88,10 +88,14 @@ if ! [ -s "$cache" ] || [ $(($(date +%s) - $(stat -c %Y "$cache"))) -ge "$max_ag
 	fi
 fi
 
+zh=false
+case ${LC_ALL:-${LC_MESSAGES:-${LANG:-}}} in zh*) zh=true ;; esac
+
 # Plane-15 glyphs only (see CONVENTIONS.md), written as escapes so they
 # survive editors that drop private-use characters.
 jq -c \
 	--argjson stale "$stale" \
+	--argjson zh "$zh" \
 	--arg clear_day $'\U000F0599' \
 	--arg clear_night $'\U000F0594' \
 	--arg partly_day $'\U000F0595' \
@@ -129,9 +133,34 @@ jq -c \
 		 "95": "Thunderstorm", "96": "Thunderstorm, hail", "99": "Thunderstorm, hail"}[tostring]
 		// "Unknown";
 
+	def describe_zh:
+		{"0": "晴", "1": "大致晴朗", "2": "局部多云", "3": "阴",
+		 "45": "雾", "48": "雾凇",
+		 "51": "小毛毛雨", "53": "毛毛雨", "55": "大毛毛雨",
+		 "56": "冻毛毛雨", "57": "冻毛毛雨",
+		 "61": "小雨", "63": "中雨", "65": "大雨",
+		 "66": "冻雨", "67": "冻雨",
+		 "71": "小雪", "73": "中雪", "75": "大雪", "77": "米雪",
+		 "80": "阵雨", "81": "阵雨", "82": "强阵雨",
+		 "85": "阵雪", "86": "阵雪",
+		 "95": "雷暴", "96": "雷暴伴冰雹", "99": "雷暴伴冰雹"}[tostring]
+		// "未知";
+
+	def words:
+		if $zh then {here: "当前位置", stale: "（数据已过期）", feels: "体感", humidity: "湿度",
+			wind: "风速", rain: "降雨", refresh: "左键：刷新"}
+		else {here: "Here", stale: "  (stale)", feels: "feels", humidity: "humidity",
+			wind: "wind", rain: "rain", refresh: "left: refresh"} end;
+
+	# Padded to one width: "Today" and "Mon  ", or two Han characters.
+	def day($i):
+		if $zh then (if $i == 0 then "今天" else strptime("%Y-%m-%d") | "周" + ["日", "一", "二", "三", "四", "五", "六"][.[6]] end)
+		else (if $i == 0 then "Today" else strptime("%Y-%m-%d") | strftime("%a  ") end) end;
+
 	def deg: round | tostring + "°";
 
-	.current as $c
+	words as $w
+	| .current as $c
 	| .hourly as $h
 	| .daily as $d
 	| {
@@ -140,16 +169,16 @@ jq -c \
 		text: "<span rise=\"1024\" letter_spacing=\"2560\">\($c.weather_code | icon($c.is_day == 1)) </span>\($c.temperature_2m | deg)",
 		class: (if $stale then ["stale"] else [] end),
 		tooltip: ([
-			"<b>\(.city // "Here" | gsub("&"; "&amp;"))</b>  \($c.weather_code | describe)\(if $stale then "  (stale)" else "" end)",
-			"\($c.temperature_2m | deg)C, feels \($c.apparent_temperature | deg)C · humidity \($c.relative_humidity_2m)% · wind \($c.wind_speed_10m | round) km/h",
+			"<b>\(.city // $w.here | gsub("&"; "&amp;"))</b>  \($c.weather_code | if $zh then describe_zh else describe end)\(if $stale then $w.stale else "" end)",
+			"\($c.temperature_2m | deg)C, \($w.feels) \($c.apparent_temperature | deg)C · \($w.humidity) \($c.relative_humidity_2m)% · \($w.wind) \($c.wind_speed_10m | round) km/h",
 			"",
 			([3, 6, 9, 12][] as $i
-				| "<tt>\($h.time[$i][11:16])</tt>  \($h.weather_code[$i] | icon($h.is_day[$i] == 1))  \($h.temperature_2m[$i] | deg)  \($h.precipitation_probability[$i] // 0)% rain"),
+				| "<tt>\($h.time[$i][11:16])</tt>  \($h.weather_code[$i] | icon($h.is_day[$i] == 1))  \($h.temperature_2m[$i] | deg)  \($h.precipitation_probability[$i] // 0)% \($w.rain)"),
 			"",
 			(range($d.time | length) as $i
-				| "<tt>\(if $i == 0 then "Today" else $d.time[$i] | strptime("%Y-%m-%d") | strftime("%a  ") end)</tt>  \($d.weather_code[$i] | icon(true))  \($d.temperature_2m_min[$i] | deg)–\($d.temperature_2m_max[$i] | deg)  \($d.precipitation_probability_max[$i] // 0)% rain"),
+				| "<tt>\($d.time[$i] | day($i))</tt>  \($d.weather_code[$i] | icon(true))  \($d.temperature_2m_min[$i] | deg)–\($d.temperature_2m_max[$i] | deg)  \($d.precipitation_probability_max[$i] // 0)% \($w.rain)"),
 			"",
-			"left: refresh"
+			$w.refresh
 		] | join("\n"))
 	}
 	' "$cache"

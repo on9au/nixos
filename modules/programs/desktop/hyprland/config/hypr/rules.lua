@@ -45,7 +45,7 @@ hl.window_rule({
 -- than tiled into a quarter of a 4K screen.
 hl.window_rule({
     name   = "float-dialogs",
-    match  = { title = "^(Open File|Open Folder|Save As|Save File|Select a File|Choose Files|Open|Print)( .*)?$" },
+    match  = { title = "^(Open File|Open Folder|Save As|Save File|Select a File|Choose Files|Open|Print|打开|打开文件|打开文件夹|选择文件|选择文件夹|选择一个文件|另存为|保存|保存文件|打印)( .*)?$" },
     float  = true,
     center = true,
     size   = "1100 750",
@@ -61,7 +61,7 @@ hl.window_rule({
 -- Picture-in-picture: small, floating, and kept on top across workspaces.
 hl.window_rule({
     name  = "picture-in-picture",
-    match = { title = "^(Picture[- ]in[- ][Pp]icture)$" },
+    match = { title = "^(Picture[- ]in[- ][Pp]icture|画中画)$" },
     float = true,
     pin   = true,
     size  = "640 360",
@@ -82,7 +82,7 @@ hl.window_rule({
 -- negative lookahead, which the RE2 engine Hyprland matches with rejects.
 hl.window_rule({
     name  = "float-steam-popups",
-    match = { class = "^steam$", title = "^(Friends List|Steam Settings|Special Offers|.*Chat.*)$" },
+    match = { class = "^steam$", title = "^(Friends List|Steam Settings|Special Offers|.*Chat.*|好友列表|Steam 设置|特惠|.*聊天.*)$" },
     float = true,
 })
 

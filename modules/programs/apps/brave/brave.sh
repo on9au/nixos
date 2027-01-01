@@ -14,7 +14,10 @@ if ! mountpoint -q "$profile"; then
     pin=$(fuzzel --dmenu --password --prompt-only "PIN: " </dev/null) || exit 1
     # -idle is the fallback for when this script is killed before Brave exits.
     if ! printf '%s' "$pin" | gocryptfs -q -idle 2m "$vault" "$profile"; then
-        notify-send "Incorrect PIN"
+        case ${LC_ALL:-${LC_MESSAGES:-${LANG:-}}} in
+        zh*) notify-send "PIN 码错误" ;;
+        *) notify-send "Incorrect PIN" ;;
+        esac
         exit 1
     fi
 fi

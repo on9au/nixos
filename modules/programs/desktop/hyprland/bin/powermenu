@@ -6,6 +6,19 @@
 
 set -eu
 
+case ${LC_ALL:-${LC_MESSAGES:-${LANG:-}}} in
+zh*)
+  lock='锁定屏幕' sleep='睡眠' restart='重新启动' shutdown='关机'
+  logout='退出登录' server='服务器模式'
+  cancel='取消' closing='打开的窗口将会关闭。' mark='？'
+  ;;
+*)
+  lock='Lock Screen' sleep='Sleep' restart='Restart' shutdown='Shut Down'
+  logout='Log Out' server='Server Mode'
+  cancel='Cancel' closing='Open windows will close.' mark='?'
+  ;;
+esac
+
 # Restart, Shut Down and Log Out end the session, so they ask first, as the
 # "…" on them promises. Cancel has the focus, so a stray Enter backs out, and
 # Escape cancels too. yad rather than zenity: GTK 3, so it can take a theme
@@ -16,9 +29,9 @@ set -eu
 confirm() {
   GTK_THEME=powermenu-confirm yad --title="$1" \
     --text="<span font='FiraCode Nerd Font Propo 26'>$2</span>
-<span size='x-large' weight='600'>$1?</span>
-<span foreground='#a6adc8'>Open windows will close.</span>" \
-    --text-align=center --button=Cancel:1 --button="$1:0" --buttons-layout=spread \
+<span size='x-large' weight='600'>$1$mark</span>
+<span foreground='#a6adc8'>$closing</span>" \
+    --text-align=center --button="$cancel:1" --button="$1:0" --buttons-layout=spread \
     --undecorated --fixed --center --on-top --skip-taskbar --borders=24 --width=372 2>/dev/null
 }
 
@@ -27,22 +40,22 @@ action=${1:-}
 if [ -z "$action" ]; then
   choice=$(
     printf '%s\n' \
-      '󰌾  Lock Screen' \
-      '󰒲  Sleep' \
-      '󰜉  Restart…' \
-      '󰐥  Shut Down…' \
-      '󰗽  Log Out…' \
-      '󰒋  Server Mode' |
+      "󰌾  $lock" \
+      "󰒲  $sleep" \
+      "󰜉  $restart…" \
+      "󰐥  $shutdown…" \
+      "󰗽  $logout…" \
+      "󰒋  $server" |
       fuzzel --dmenu --prompt='󰤁  ' --lines=6 --width=18
   ) || exit 0 # dismissed with Escape
 
   case "$choice" in
-  *'Lock Screen') action=lock ;;
-  *'Sleep') action=sleep ;;
-  *'Restart…') action=restart ;;
-  *'Shut Down…') action=shutdown ;;
-  *'Log Out…') action=logout ;;
-  *'Server Mode') action=server ;;
+  *"$lock") action=lock ;;
+  *"$sleep") action=sleep ;;
+  *"$restart…") action=restart ;;
+  *"$shutdown…") action=shutdown ;;
+  *"$logout…") action=logout ;;
+  *"$server") action=server ;;
   *) exit 0 ;;
   esac
 fi
@@ -56,16 +69,16 @@ sleep)
   systemctl suspend
   ;;
 restart)
-  confirm Restart 󰜉 && systemctl reboot
+  confirm "$restart" 󰜉 && systemctl reboot
   ;;
 shutdown)
-  confirm 'Shut Down' 󰐥 && systemctl poweroff
+  confirm "$shutdown" 󰐥 && systemctl poweroff
   ;;
 logout)
   # The session is a systemd unit under uwsm, so tearing that down is the
   # clean exit -- telling Hyprland to quit directly leaves the user session
   # units running. Fall back to that only if uwsm is not in charge.
-  if confirm 'Log Out' 󰗽; then
+  if confirm "$logout" 󰗽; then
     uwsm stop 2>/dev/null || hyprctl dispatch 'hl.dsp.exit()'
   fi
   ;;

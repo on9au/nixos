@@ -58,6 +58,13 @@ unset _askpass _askpass_path
 # Whatever it is set to, never `kde`: outside Plasma that breaks opening files
 # (empty "Open With" dialog).
 
+# ---- Chinese text on the lock screen ----
+#
+# hyprlock.conf can only test whether a variable is set.
+case "${LANG:-}" in
+    zh*) export HYPRLOCK_ZH=1 ;;
+esac
+
 # ---- Input method (fcitx5, with mozc + pinyin) ----
 #
 # Note: /etc/environment already exports QT_IM_MODULE=fcitx system-wide, which

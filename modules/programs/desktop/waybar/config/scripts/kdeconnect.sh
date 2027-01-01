@@ -23,6 +23,15 @@ root=/modules/kdeconnect
 warning=30
 critical=15
 
+offline=offline connected=connected charging_note=' (charging)'
+help='left: open KDE Connect\nmiddle: send clipboard\nright: mirror the phone'
+case ${LC_ALL:-${LC_MESSAGES:-${LANG:-}}} in
+zh*)
+	offline=离线 connected=已连接 charging_note='（充电中）'
+	help='左键：打开 KDE Connect\n中键：发送剪贴板\n右键：手机镜像'
+	;;
+esac
+
 call() { # object-path  interface.method  [args...]
 	gdbus call -e -d "$bus" -o "$1" -m "${@:2}" 2>/dev/null
 }
@@ -75,7 +84,7 @@ status() {
 		name=$(prop "$dev" "$bus.device" name | json_escape)
 
 		if [ "$(prop "$dev" "$bus.device" isReachable)" != "true" ]; then
-			tooltip+="$name -- offline\\n"
+			tooltip+="$name -- $offline\\n"
 			continue
 		fi
 
@@ -87,10 +96,10 @@ status() {
 
 		if [ -n "$charge" ]; then
 			tooltip+="$name -- ${charge}%"
-			[ "$charging" = "true" ] && tooltip+=" (charging)"
+			[ "$charging" = "true" ] && tooltip+=$charging_note
 			tooltip+="\\n"
 		else
-			tooltip+="$name -- connected\\n"
+			tooltip+="$name -- $connected\\n"
 		fi
 
 		# The bar shows the first reachable device; the rest are in the
@@ -111,7 +120,7 @@ status() {
 		fi
 	done
 
-	tooltip+="left: open KDE Connect\\nmiddle: send clipboard\\nright: mirror the phone"
+	tooltip+=$help
 
 	printf '{"text":"%s","alt":"%s","class":[%s],"tooltip":"%s"}\n' \
 		"$text" "$alt" "$classes" "$tooltip"

@@ -1,0 +1,22 @@
+// config.jsonc in Chinese. Waybar keeps what is set here over what it
+// includes, so this holds only the text. Started by hypr/autostart.lua.
+{
+  "include": ["$HOME/.config/waybar/config.jsonc"],
+  "custom/menu": {
+    "menu-file": "$HOME/.config/waybar/power-menu.zh.xml"
+  },
+  "clock": {
+    "format": "{:L%m月%d日 周%a  %H:%M}"
+  },
+  "network": {
+    "tooltip-format-linked": "{ifname}：无 IP 地址",
+    "tooltip-format-disconnected": "离线"
+  },
+  "power-profiles-daemon": {
+    "tooltip-format": "电源模式：{profile}\n驱动：{driver}"
+  },
+  "idle_inhibitor": {
+    "tooltip-format-activated": "保持唤醒已开启\n屏幕不会变暗、锁定或睡眠。\n点击关闭。",
+    "tooltip-format-deactivated": "保持唤醒已关闭\n点击让屏幕保持常亮。"
+  }
+}

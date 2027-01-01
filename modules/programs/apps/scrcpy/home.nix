@@ -5,6 +5,8 @@
       genericName = "Android screen mirroring";
       exec = "phone-mirror";
       icon = "scrcpy";
+      settings."Name[zh_CN]" = "手机镜像";
+      settings."GenericName[zh_CN]" = "安卓屏幕镜像";
       settings.Keywords = "scrcpy;android;adb;";
       settings.StartupWMClass = ".scrcpy-wrapped";
     };

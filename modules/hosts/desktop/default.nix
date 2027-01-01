@@ -1,5 +1,6 @@
 {
   config,
+  lib,
   pkgs,
   ...
 }: {
@@ -97,6 +98,15 @@
   networking.hostName = "DESKTOP-DYLAN";
   system.stateVersion = "26.05";
 
+  # Chinese interface, to learn from; Australian units. Shells stay in English
+  # (programs/tools/zsh/zshrc.zsh), and the desktop's own scripts follow LANG.
+  i18n.defaultLocale = lib.mkForce "zh_CN.UTF-8";
+  i18n.extraLocaleSettings = {
+    LC_MEASUREMENT = "en_AU.UTF-8";
+    LC_MONETARY = "en_AU.UTF-8";
+    LC_PAPER = "en_AU.UTF-8";
+  };
+
   boot.kernelPackages = pkgs.linuxPackages_latest;
 
   # The board's fan controller. Nothing loads it by itself, and without it the
@@ -134,5 +144,6 @@
 
   homeManagerModules = [
     {home.stateVersion = "26.05";}
+    ./firefox-chinese.nix
   ];
 }

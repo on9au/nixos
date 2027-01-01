@@ -1,0 +1,12 @@
+{
+  "text-empty": "没有通知",
+  "widget-config": {
+    "title": {
+      "text": "通知",
+      "button-text": "全部清除"
+    },
+    "dnd": {
+      "text": "勿扰模式"
+    }
+  }
+}

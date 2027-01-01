@@ -1,6 +1,12 @@
 # Appended to ~/.zshrc by programs.zsh in home.nix, which handles
 # compinit, history, plugins and starship. Needs a rebuild after editing.
 
+# Command output stays in English on a Chinese desktop: errors can be searched
+# for, and scripts can parse it. GUI apps started from a shell follow it too.
+case "${LANG:-}" in
+  zh*) export LC_MESSAGES=en_AU.UTF-8 ;;
+esac
+
 setopt INC_APPEND_HISTORY
 setopt HIST_REDUCE_BLANKS
 

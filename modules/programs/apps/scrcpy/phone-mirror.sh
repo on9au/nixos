@@ -6,6 +6,17 @@
 # wireless debugging switches off on a reboot or a Wi-Fi change, hence the
 # notification when nothing turns up.
 
+app='Phone Mirroring' title=Phone failed='scrcpy failed'
+missing='Phone not found'
+hint='Turn on Wireless debugging in Developer options, on the same network.'
+case ${LC_ALL:-${LC_MESSAGES:-${LANG:-}}} in
+zh*)
+    app='手机镜像' title=手机 failed='scrcpy 运行失败'
+    missing='找不到手机'
+    hint='请在开发者选项中打开无线调试，并连接到同一网络。'
+    ;;
+esac
+
 # Already open: bring it forward rather than starting a second mirror.
 if pgrep -x scrcpy >/dev/null; then
     hyprctl dispatch 'hl.dsp.focus({ window = "class:^\\.scrcpy-wrapped$" })' >/dev/null
@@ -29,17 +40,16 @@ if [ -z "$serial" ]; then
 fi
 
 if [ -z "$serial" ]; then
-    notify-send -a 'Phone Mirroring' -i scrcpy 'Phone not found' \
-        'Turn on Wireless debugging in Developer options, on the same network.'
+    notify-send -a "$app" -i scrcpy "$missing" "$hint"
     exit 1
 fi
 
 log=$(mktemp)
 trap 'rm -f "$log"' EXIT
 
-if ! scrcpy -s "$serial" --window-title=Phone \
+if ! scrcpy -s "$serial" --window-title="$title" \
     --turn-screen-off --power-off-on-close 2>"$log"; then
-    notify-send -a 'Phone Mirroring' -i scrcpy -u critical 'scrcpy failed' \
+    notify-send -a "$app" -i scrcpy -u critical "$failed" \
         "$(grep -m1 ERROR "$log" || tail -n1 "$log")"
     exit 1
 fi

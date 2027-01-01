@@ -1,0 +1,11 @@
+#!/bin/sh
+# swaync with its config's text in Chinese: config.zh.json merged over
+# config.json. Started by hypr/autostart.lua.
+
+set -eu
+
+dir=${XDG_CONFIG_HOME:-$HOME/.config}/swaync
+merged=${XDG_RUNTIME_DIR:?}/swaync-zh.json
+
+jq -s '.[0] * .[1]' "$dir/config.json" "$dir/config.zh.json" >"$merged"
+exec swaync -c "$merged"

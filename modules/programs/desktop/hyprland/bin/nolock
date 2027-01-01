@@ -49,10 +49,20 @@ toggle)
   refresh
   ;;
 status)
+  case ${LC_ALL:-${LC_MESSAGES:-${LANG:-}}} in
+  zh*)
+    on='保持解锁已开启\n闲置时屏幕仍会变暗、关闭和睡眠，但不会锁定。\n点击关闭。'
+    off='保持解锁已关闭\n闲置时屏幕会锁定。\n点击保持解锁。'
+    ;;
+  *)
+    on='Keep Unlocked is on\nThe screen still dims, blanks and sleeps when idle, but stays unlocked.\nClick to turn off.'
+    off='Keep Unlocked is off\nThe screen locks when idle.\nClick to keep it unlocked.'
+    ;;
+  esac
   if [ -e "$flag" ]; then
-    printf '{"text":"󰍀","class":"on","tooltip":"Keep Unlocked is on\\nThe screen still dims, blanks and sleeps when idle, but stays unlocked.\\nClick to turn off."}\n'
+    printf '{"text":"󰍀","class":"on","tooltip":"%s"}\n' "$on"
   else
-    printf '{"text":"󰌾","class":"off","tooltip":"Keep Unlocked is off\\nThe screen locks when idle.\\nClick to keep it unlocked."}\n'
+    printf '{"text":"󰌾","class":"off","tooltip":"%s"}\n' "$off"
   fi
   ;;
 lock)

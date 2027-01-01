@@ -36,8 +36,15 @@ hl.on("hyprland.start", function()
     hl.exec_cmd("xrdb -merge " .. os.getenv("HOME") .. "/.Xresources")
 
     -- Status bar and notification daemon.
-    launch.app("waybar")
-    launch.app("swaync")
+    -- In Chinese, each takes the overlay that translates its config. swaync
+    -- can't include a file, so its two are merged at start.
+    if (os.getenv("LANG") or ""):match("^zh") then
+        launch.app("waybar -c " .. os.getenv("HOME") .. "/.config/waybar/config.zh.jsonc")
+        launch.app(os.getenv("HOME") .. "/.local/bin/swaync-zh")
+    else
+        launch.app("waybar")
+        launch.app("swaync")
+    end
 
     -- Launcher daemon; ALT + Space only shows its window.
     launch.app("vicinae server")
